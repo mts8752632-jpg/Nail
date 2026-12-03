@@ -6,10 +6,12 @@ import { signInSchema } from '@nailflow/shared';
 import { Button, Screen, Text, TextField } from '@/components/ui';
 import { errorMessage } from '@/lib/errors';
 import { useSignIn } from '../api';
+import { isDemoEnabled, useDemoSignIn } from '../demo';
 
 export function SignInScreen() {
   const { t } = useTranslation();
   const signIn = useSignIn();
+  const demo = useDemoSignIn();
   const { control, handleSubmit, formState } = useForm({ resolver: zodResolver(signInSchema), defaultValues: { email: '', password: '' } });
   const onSubmit = handleSubmit((v) => signIn.mutate(v, { onSuccess: () => router.replace('/') }));
   const submit = () => void onSubmit();
@@ -40,6 +42,9 @@ export function SignInScreen() {
         <Text tone="danger" accessibilityRole="alert">
           {errorMessage(signIn.error, t)}
         </Text>
+      ) : null}
+      {isDemoEnabled ? (
+        <Button title={t('demo.open')} variant="secondary" icon="eye-outline" onPress={demo.start} loading={demo.isPending} />
       ) : null}
       <Link href="/(auth)/forgot-password" asChild>
         <Text tone="accent" variant="subhead" accessibilityRole="link">

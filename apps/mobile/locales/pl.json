@@ -935,5 +935,12 @@
     "GR": "Grecja",
     "CY": "Cypr",
     "MT": "Malta"
+  },
+  "demo": {
+    "open": "Otwórz demo",
+    "opening": "Otwieramy demo…",
+    "skip": "Kontynuuj bez demo",
+    "bannerTitle": "Konto demo",
+    "bannerBody": "Przykładowe dane na serwerze testowym. Wyloguj się, aby zobaczyć rejestrację i logowanie."
   }
 }

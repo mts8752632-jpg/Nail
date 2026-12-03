@@ -14,6 +14,11 @@ export const env = {
   revenueCatIosKey: process.env.EXPO_PUBLIC_REVENUECAT_IOS_KEY ?? '',
   revenueCatAndroidKey: process.env.EXPO_PUBLIC_REVENUECAT_ANDROID_KEY ?? '',
   sentryDsn: process.env.EXPO_PUBLIC_SENTRY_DSN ?? '',
+  /** Preview builds only (EAS environment "preview"): shared demo account on the test project. Never set for production. */
+  demoEmail: process.env.EXPO_PUBLIC_DEMO_EMAIL ?? '',
+  demoPassword: process.env.EXPO_PUBLIC_DEMO_PASSWORD ?? '',
 };
 
 export const isConfigured = Boolean(env.supabaseUrl && env.supabaseAnonKey);
+
+export const isDemoEnabled = Boolean(env.demoEmail && env.demoPassword);

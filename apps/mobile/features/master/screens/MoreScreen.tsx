@@ -6,6 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { Card, Divider, ListRow, Screen, Select, Text, useToast } from '@/components/ui';
 import { useMyContext, useSetActiveRole, useSignOut, useUpdateProfileLocale } from '@/features/auth/api';
 import { useAppConfig } from '@/features/config/api';
+import { env, isDemoEnabled } from '@/lib/env';
 import { deviceLocale, setAppLocale } from '@/lib/i18n';
 import { errorMessage } from '@/lib/errors';
 import { usePreferencesStore } from '@/store/preferences';
@@ -24,6 +25,7 @@ export function MoreScreen() {
   const locale = usePreferencesStore((s) => s.locale);
   const setLocale = usePreferencesStore((s) => s.setLocale);
   const setActiveBusinessId = usePreferencesStore((s) => s.setActiveBusinessId);
+  const setDemoDeclined = usePreferencesStore((s) => s.setDemoDeclined);
   const syncEnabled = useCalendarSyncStore((s) => s.enabled);
   const memberships = ctx.data?.memberships ?? [];
   const config = useAppConfig();
@@ -37,7 +39,7 @@ export function MoreScreen() {
 
   const confirmSignOut = () => Alert.alert(t('more.signOutTitle'), undefined, [
     { text: t('common.cancel'), style: 'cancel' },
-    { text: t('common.signOut'), style: 'destructive', onPress: () => signOut.mutate(undefined, { onSettled: () => router.replace('/') }) },
+    { text: t('common.signOut'), style: 'destructive', onPress: () => { setDemoDeclined(true); signOut.mutate(undefined, { onSettled: () => router.replace('/') }); } },
   ]);
 
   return (
@@ -46,6 +48,13 @@ export function MoreScreen() {
       <Card padded={false}>
         <ListRow icon="person-circle-outline" title={ctx.data?.profile?.full_name ?? ''} subtitle={`${m.business_name} · ${t(`roles.${m.role}`)}`} />
       </Card>
+
+      {isDemoEnabled && ctx.data?.profile?.email === env.demoEmail ? (
+        <Card>
+          <Text variant="bodyStrong">{t('demo.bannerTitle')}</Text>
+          <Text variant="footnote" tone="secondary">{t('demo.bannerBody')}</Text>
+        </Card>
+      ) : null}
 
       {config.data?.billing_mode === 'free' ? (
         <Card>

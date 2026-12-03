@@ -14,12 +14,15 @@ type PreferencesState = {
   pendingInviteCode: string | null;
   /** Selected business for accounts with several businesses. */
   activeBusinessId: string | null;
+  /** Preview builds: the user signed out of the demo account and wants to see the real sign-in flow. */
+  demoDeclined: boolean;
   setLocale: (l: AppLocale | null) => void;
   setColorScheme: (s: PreferencesState['colorScheme']) => void;
   setOnboardingSeen: () => void;
   setPendingRole: (r: PreferencesState['pendingRole']) => void;
   setPendingInviteCode: (c: string | null) => void;
   setActiveBusinessId: (id: string | null) => void;
+  setDemoDeclined: (v: boolean) => void;
 };
 
 export const usePreferencesStore = create<PreferencesState>()(
@@ -31,12 +34,14 @@ export const usePreferencesStore = create<PreferencesState>()(
       pendingRole: null,
       pendingInviteCode: null,
       activeBusinessId: null,
+      demoDeclined: false,
       setLocale: (locale) => set({ locale }),
       setColorScheme: (colorScheme) => set({ colorScheme }),
       setOnboardingSeen: () => set({ onboardingSeen: true }),
       setPendingRole: (pendingRole) => set({ pendingRole }),
       setPendingInviteCode: (pendingInviteCode) => set({ pendingInviteCode }),
       setActiveBusinessId: (activeBusinessId) => set({ activeBusinessId }),
+      setDemoDeclined: (demoDeclined) => set({ demoDeclined }),
     }),
     { name: 'nailflow.preferences', storage: createJSONStorage(() => AsyncStorage) },
   ),

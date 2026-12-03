@@ -196,3 +196,14 @@ describe('storage policies', () => {
     expect(await as(A.user, (q) => q(`select name from storage.objects where name = $1`, [path]))).toHaveLength(1);
   });
 });
+
+describe('erasure', () => {
+  it('a business with clients and appointments can be deleted; audit keeps the history without a dangling reference', async () => {
+    const m = await createMaster('To be erased');
+    const c = await createClient(m.user, m.business.id, 'Erased');
+    await admin(`delete from public.businesses where id = $1`, [m.business.id]);
+    expect(await admin(`select id from public.clients where id = $1`, [c.id])).toHaveLength(0);
+    const logs = await admin(`select business_id, action from public.audit_logs where table_name = 'businesses' and record_id = $1 order by created_at`, [m.business.id]);
+    expect(logs.at(-1)).toEqual({ business_id: null, action: 'delete' });
+  });
+});

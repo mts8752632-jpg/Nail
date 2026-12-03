@@ -78,10 +78,20 @@
       "typedRoutes": true
     },
     "extra": {
-      "router": {}
+      "router": {},
+      "eas": {
+        "projectId": "65ea6af0-baec-401b-a304-ecfc1fca134c"
+      }
     },
     "web": {
       "favicon": "./assets/favicon.png"
+    },
+    "owner": "ciceron86s-team",
+    "runtimeVersion": {
+      "policy": "sdkVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/65ea6af0-baec-401b-a304-ecfc1fca134c"
     }
   }
 }

@@ -695,6 +695,17 @@ begin
   return m;
 end $$;
 
+create or replace function public.shop_list_members(p_supplier_id uuid) returns jsonb
+language plpgsql stable security definer set search_path = '' as $$
+begin
+  perform app.require_user();
+  if not app.shop_can(p_supplier_id, 'any') then perform app.raise_error('NF_FORBIDDEN'); end if;
+  return coalesce((select jsonb_agg(jsonb_build_object('id', m.id, 'user_id', m.user_id, 'role', m.role, 'created_at', m.created_at,
+      'name', p.full_name, 'email', u.email) order by m.role = 'owner' desc, m.created_at)
+    from public.shop_supplier_members m join auth.users u on u.id = m.user_id left join public.profiles p on p.id = m.user_id
+    where m.supplier_id = p_supplier_id), '[]'::jsonb);
+end $$;
+
 create or replace function public.shop_remove_member(p_member_id uuid) returns void
 language plpgsql security definer set search_path = '' as $$
 declare m public.shop_supplier_members;

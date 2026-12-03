@@ -55,3 +55,7 @@ jest.mock('expo-image', () => {
   const { View } = require('react-native');
   return { Image: View };
 });
+jest.mock('expo-document-picker', () => ({
+  getDocumentAsync: jest.fn(async () => ({ canceled: true, assets: null })),
+}));
+jest.mock('expo-web-browser', () => ({ openBrowserAsync: jest.fn(async () => ({ type: 'opened' })) }));

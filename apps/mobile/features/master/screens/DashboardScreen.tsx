@@ -1,7 +1,8 @@
 import { router } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
-import { Card, EmptyState, ErrorState, IconButton, ListRow, LoadingState, Screen, SectionHeader, StatCard, Text, Button, Divider } from '@/components/ui';
+import { Card, EmptyState, ErrorState, Icon, IconButton, ListRow, LoadingState, Screen, SectionHeader, StatCard, Text, Button, Divider } from '@/components/ui';
 import { useUnreadCount } from '@/features/notifications/api';
+import { useTheme } from '@/hooks/useTheme';
 import { greetingKey } from '@/lib/datetime';
 import { errorMessage } from '@/lib/errors';
 import { useDashboard } from '../api';
@@ -16,6 +17,7 @@ export function DashboardScreen() {
   const { t } = f;
   const q = useDashboard(m.business_id);
   const unread = useUnreadCount();
+  const { colors } = useTheme();
   if (q.isPending) return <Screen scroll={false}><LoadingState /></Screen>;
   if (q.error) return <Screen scroll={false}><ErrorState message={errorMessage(q.error, t)} onRetry={() => void q.refetch()} /></Screen>;
   const d = q.data;
@@ -55,6 +57,17 @@ export function DashboardScreen() {
         <Button title={t('dashboard.addClient')} icon="person-add-outline" variant="secondary" size="md" style={styles.flex} disabled={!m.has_access}
           onPress={() => router.push('/(master)/client/new')} />
       </View>
+
+      <Card onPress={() => router.push('/(master)/shop')} accessibilityLabel={t('shop.title')}>
+        <View style={styles.header}>
+          <Icon name="bag-handle-outline" size={26} color={colors.accent} />
+          <View style={styles.flex}>
+            <Text variant="bodyStrong">{t('shop.title')}</Text>
+            <Text variant="footnote" tone="secondary">{t('shop.homeCardBody')}</Text>
+          </View>
+          <Icon name="chevron-forward" size={18} color={colors.textTertiary} />
+        </View>
+      </Card>
 
       <SectionHeader title={t('dashboard.todayAppointments')} action={t('dashboard.openCalendar')} onAction={openCalendar} />
       {d.today_appointments.length === 0 ? (

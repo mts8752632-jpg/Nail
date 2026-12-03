@@ -105,10 +105,10 @@ side branches: `cancellation_requested → cancelled`, `awaiting_supplier → ca
 
 | # | Task | Status |
 |---|---|---|
-| S1 | Migration 1400: suppliers, members, documents, shipping, categories (seed), products, variants, images, documents, price history, favorites, stock alerts, moderation log, commission rules; RLS; storage; audit | phase 1 |
-| S2 | RPCs: supplier registration/submission/review, product submission/moderation, catalog search (server-side filters, facets, pagination), home blocks, product page, favorites, stock alerts, supplier overview, commission resolution | phase 1 |
-| S3 | DB tests: isolation between suppliers, buyer cannot read private data, moderation flows, re-review on edit, search/filters, commission priority, stock alerts | phase 1 |
-| S4 | App: SHOP section (home, category, search with filters, product page, favorites, supplier profile), Supplier dashboard (register, documents, overview, products + variants + images, shipping options, settings, members), admin moderation | phase 1 |
+| S1 | Migration 1400: suppliers, members, documents, shipping, categories (seed), products, variants, images, documents, price history, favorites, stock alerts, moderation log, commission rules; RLS; storage; audit | ✅ done (phase 1) |
+| S2 | RPCs: supplier registration/submission/review, product submission/moderation, catalog search (server-side filters, facets, pagination), home blocks, product page, favorites, stock alerts, supplier overview, commission resolution | ✅ done (phase 1) |
+| S3 | DB tests: isolation between suppliers, buyer cannot read private data, moderation flows, re-review on edit, search/filters, commission priority, stock alerts | ✅ done (phase 1) |
+| S4 | App: SHOP section (home, category, search with filters, product page, favorites, supplier profile), Supplier dashboard (register, documents, overview, products + variants + images, shipping options, settings, members), admin moderation | ✅ done (phase 1) |
 | S5 | Cart, multi-vendor split, parent order + suborders, reservation, checkout, statuses, notifications (live mode) | phase 2 |
 | S6 | Payment provider abstraction + Stripe adapter, webhooks, ledgers, refunds, payouts | phase 3 (needs Stripe account) |
 | S7 | Shipments, manual tracking, history, carrier adapter interface | phase 4 |

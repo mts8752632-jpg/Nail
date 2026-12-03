@@ -4092,6 +4092,10 @@ export type Database = {
         Args: Record<PropertyKey, never>;
         Returns: Json;
       };
+      shop_list_members: {
+        Args: { p_supplier_id: string };
+        Returns: Json;
+      };
       shop_moderate_product: {
         Args: { p_product_id: string; p_action: string; p_reason?: string };
         Returns: Database['public']['Tables']['shop_products']['Row'];

@@ -38,5 +38,7 @@ are built and tested against `live` mode but stay invisible to users; Academy UI
 | 1b Academy backend | ✅ done |
 | 2 Master core | ✅ done |
 | Free testing mode (billing off, money flows prepared) | ✅ done |
+| SHOP phase 1: suppliers, catalog, moderation, search (docs/SHOP.md) | ✅ done |
+| SHOP phase 2–5: cart/orders, payments, shipping, reviews | planned (orders only in live mode) |
 | 3 Client app | ⏳ next |
 | 11 Academy apps | planned (after 8, shares the store/IAP plumbing) |

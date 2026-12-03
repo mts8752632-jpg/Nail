@@ -71,7 +71,8 @@
           "photosPermission": "NAILFLOW lets you attach photos of your work and receipts.",
           "cameraPermission": "NAILFLOW uses the camera to photograph receipts and finished nail work."
         }
-      ]
+      ],
+      "expo-web-browser"
     ],
     "experiments": {
       "typedRoutes": true

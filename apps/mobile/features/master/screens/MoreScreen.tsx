@@ -65,6 +65,19 @@ export function MoreScreen() {
         <ListRow icon="notifications-outline" title={t('notifications.title')} onPress={() => router.push('/(master)/notifications')} />
       </Card>
 
+      <Text variant="subhead" tone="secondary">{t('shop.title')}</Text>
+      <Card padded={false}>
+        <ListRow icon="bag-handle-outline" title={t('shop.title')} onPress={() => router.push('/(master)/shop')} />
+        <Divider />
+        <ListRow icon="storefront-outline" title={t('supplier.sellOnNailflow')} onPress={() => router.push('/(master)/shop/sell')} />
+        {ctx.data?.is_platform_admin ? (
+          <>
+            <Divider />
+            <ListRow icon="shield-checkmark-outline" title={t('shopAdmin.title')} onPress={() => router.push('/(master)/shop/admin')} />
+          </>
+        ) : null}
+      </Card>
+
       <Text variant="subhead" tone="secondary">{t('more.settings')}</Text>
       <Card padded={false}>
         <ListRow icon="calendar-outline" title={t('calendarSync.title')} value={syncEnabled ? t('common.on') : t('common.off')} onPress={() => router.push('/(master)/settings/calendar-sync')} />

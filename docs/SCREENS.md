@@ -53,6 +53,22 @@ Route paths are expo-router paths inside `apps/mobile/app`.
 | Invite (link + QR) | `(master)/invite` |
 | Team management | `(master)/team` |
 
+## NAILFLOW SHOP (section opened from the Home card and «Ещё»; docs/SHOP.md)
+| Screen | Route |
+|---|---|
+| Shop home: search, categories, recommended, best sellers, new, offers, trusted suppliers, «Sell on NAILFLOW», moderation (admins) | `(master)/shop` |
+| Search / category / supplier products with filters (stock, price, brand facets, rating, delivery time), sort, pagination | `(master)/shop/search` |
+| Product page: gallery, variants, price/old price, availability, back-in-stock alert, seller disclosure, shipping, specs, documents, returns | `(master)/shop/product/[id]` |
+| Favorites | `(master)/shop/favorites` |
+| Supplier public profile | `(master)/shop/supplier/[id]` |
+| My stores + supplier registration | `(master)/shop/sell` |
+| Supplier dashboard: status, checklist, agreement + submit, counters, low stock, sections | `(master)/shop/sell/[supplierId]` |
+| Store profile (public card, contacts, logistics, returns, legal data) · Shipping methods · Company documents · Team | `(master)/shop/sell/[supplierId]/{profile,shipping,documents,members}` |
+| Products list · Product editor (content, attributes, photos, variants, documents, submit, archive) | `(master)/shop/sell/[supplierId]/products`, `…/product/[productId]` |
+| Shop moderation (platform admins) | `(master)/shop/admin` |
+
+While `billing_mode = 'free'` there is no cart or checkout anywhere: product pages show a «Catalog preview» notice.
+
 ## Client (tab bar: Главная · Запись · Мои визиты · Бонусы · Профиль)
 
 | Screen | Route |

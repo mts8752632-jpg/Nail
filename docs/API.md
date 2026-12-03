@@ -60,6 +60,28 @@ Direct table access (RLS) is used for simple CRUD: `clients`, `services`, `clien
 
 In free mode `academy_create_purchase_intent` and `academy_request_payout` answer `NF_BILLING_DISABLED`; lessons need no price tier to be submitted.
 
+## RPC — NAILFLOW SHOP, phase 1 (migration 1400, docs/SHOP.md)
+| Function | Caller | Purpose |
+|---|---|---|
+| `shop_home()` | professional | Featured categories (localized), best sellers, new arrivals, special offers, recommendations (from favorite categories), trusted suppliers, `commerce_enabled`. |
+| `shop_search(p_query, p_category_id, p_brands, p_price_min, p_price_max, p_min_rating, p_in_stock, p_supplier_id, p_ship_from, p_max_days, p_attributes, p_sort, p_limit ≤ 60, p_offset)` | professional | Full-text (prefix) + title/supplier/SKU search, subcategories included, filters, sort `popular|relevance|price_asc|price_desc|new|rating`, `{items, total, facets: {brands, price}}`. |
+| `shop_get_product(p_product_id)` | professional (approved products), supplier team / admin (any status) | Product page: variants (stock number only if `show_stock`), images, public documents, supplier card, shipping with handling time added. |
+| `shop_get_supplier(p_supplier_id)`, `shop_my_favorites()` | professional | Public supplier profile; favorite cards of still-visible products. |
+| `shop_register_supplier(p_display_name, p_legal_name, p_tax_id, p_country)` | any user (≤ `shop_max_suppliers_per_user`) | Creates a draft store, owner membership and private legal row. |
+| `shop_submit_supplier(p_supplier_id, p_terms_version)` | owner/manager | Checks legal data, contacts, returns, shipping, registry document → `pending_review`; `NF_SHOP_INCOMPLETE` lists what is missing. |
+| `shop_review_supplier(p_supplier_id, approve|reject|suspend, p_reason)`, `shop_review_document(p_document_id, accepted|rejected, p_note)` | platform admin | Verification; reason required for reject/suspend; supplier notified. |
+| `shop_add_member(p_supplier_id, p_email, p_role)`, `shop_remove_member(p_member_id)`, `shop_list_members(p_supplier_id)` | owner (list: any member) | Store team; owner is immutable. |
+| `shop_submit_product(p_product_id)` | catalog role | Requires brand, description, photo, active variant and the category's required documents (e.g. SDS). |
+| `shop_moderate_product(p_product_id, approve|reject|block, p_reason)` | platform admin | Publication; reason required for reject/block. |
+| `shop_set_product_archived(p_product_id, p_archived)` | catalog role | Archive / restore (restored products return to draft). |
+| `shop_my_suppliers()`, `shop_supplier_overview(p_supplier_id)`, `shop_supplier_products(p_supplier_id, p_status, p_query, …)` | supplier team | Dashboard: status, checklist, counters, low stock, commission rate. |
+| `shop_admin_queue()` | platform admin | Suppliers (with legal data and documents) and products waiting for review. |
+
+Direct table access (RLS, own store only): `shop_suppliers` (profile fields; status/rating/slug are server-owned), `shop_supplier_private`, `shop_shipping_options`, `shop_supplier_documents`,
+`shop_products` (content; status changes only via RPC; content edits of a published product send it back to review), `shop_product_variants` (price/stock; `reserved` is server-owned),
+`shop_product_images`, `shop_product_documents`; buyers: `shop_favorites`, `shop_stock_alerts`. Storage: `shop-media` (public), `shop-documents` (private; public SDS of approved products readable by professionals).
+Commission: `app.shop_commission_bps(product)` — product > supplier > category > default rule.
+
 ## Errors
 RPCs raise `P0001` with message = `NF_*` code (see `packages/shared/src/errors.ts`); the app shows `errors.<code>` from the locale files.
 Constraint violations are mapped too (`23P01` exclusion → `NF_APPOINTMENT_CONFLICT`, `42501` → `NF_FORBIDDEN`).
@@ -67,4 +89,5 @@ Constraint violations are mapped too (`23P01` exclusion → `NF_APPOINTMENT_CONF
 ## Planned (by stage)
 Stage 3: `get_business_public_profile`, `link_client_to_business`, `book_appointment` (race-safe), `client_request_reschedule`, `client_cancel`, `join_waiting_list`.
 Stage 4: Edge `dispatch-notifications`, `telegram-webhook`, `push-receipts`; RPC `respond_to_reminder`, `register_device`, `create_telegram_link`.
+SHOP phase 2 (live mode only): cart, checkout, parent order + supplier suborders, stock reservation; phase 3: payments, ledgers, payouts (docs/SHOP.md).
 Stages 5–9: segments, campaigns, loyalty, finance, analytics/export, RevenueCat webhook, team management.

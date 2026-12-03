@@ -123,6 +123,9 @@ describe('suppliers', () => {
     await expectError(as(c.owner, (q) => q(`select public.shop_add_member($1, $2, 'owner')`, [c.supplierId, manager.email])), 'NF_OWNER_IMMUTABLE');
     const [ownerRow] = await admin(`select id from public.shop_supplier_members where supplier_id = $1 and role = 'owner'`, [c.supplierId]);
     await expectError(as(c.owner, (q) => q(`select public.shop_remove_member($1)`, [ownerRow.id])), 'NF_OWNER_IMMUTABLE');
+    const list = (u: TestUser) => as(u, (q) => q(`select public.shop_list_members($1) as m`, [c.supplierId])).then((r) => r[0].m);
+    expect((await list(catalog)).map((x: any) => x.role)).toEqual(['owner', 'catalog', 'manager']);
+    await expectError(list(buyer.user), 'NF_FORBIDDEN');
     // catalog member can create products
     const [p] = await as(catalog, (q) => q(`insert into public.shop_products (supplier_id, title) values ($1, 'Cuticle nipper') returning status`, [c.supplierId]));
     expect(p.status).toBe('draft');

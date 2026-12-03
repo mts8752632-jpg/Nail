@@ -20,7 +20,7 @@ EventKit, Google Cloud Vision OCR, PostHog, Sentry. 10 delivery stages, 28 end-t
 | A3 | "Business logic must not live only on the client" (§29) + "server transaction against double booking" (§11.2) + several clients (mobile, admin, Telegram bot). | Authoritative domain logic lives in **PostgreSQL functions (RPC)**: availability, booking, conflicts, status transitions, metrics, loyalty, referral, finance. Edge Functions only for things Postgres cannot do (calling external APIs, webhooks, file generation). The mobile app is a thin, cached client. |
 | A4 | §7.4 forbids accidental overlaps but allows intentional ones. | `appointments.allow_overlap` + **GiST exclusion constraint** on `(staff_member_id, tstzrange)` for non-cancelled rows where `allow_overlap = false`. Override possible only via master RPC with explicit flag; online booking can never set it. Booking RPC additionally takes an advisory lock per staff member and re-validates availability. |
 | A5 | Health data (§8.2) is special-category data (GDPR art. 9), but is stored in "notes". | Separate table `client_health_notes` with its own RLS (owner/admin/master only — never receptionist, never platform admin), rows are writable only if an explicit `health_data` consent exists for the client, hard delete supported. |
-| A6 | §10.1 says "Push via APNs/FCM"; with Expo the standard is Expo Push Service (which itself talks to APNs/FCM). | `PushProvider` adapter interface. Default implementation: **Expo Push Service** (no APNs certificate handling in our backend, receipts supported). A direct APNs/FCM adapter can be swapped in later without schema change. Needs your confirmation — see §0.4. |
+| A6 | §10.1 says "Push via APNs/FCM"; with Expo the standard is Expo Push Service (which itself talks to APNs/FCM). | `PushProvider` adapter interface. Default implementation: **Expo Push Service** (no APNs certificate handling in our backend, receipts supported). A direct APNs/FCM adapter can be swapped in later without schema change. Confirmed by the owner. |
 | A7 | §22 "translation management in admin" vs. §23 "all strings in a translation system" bundled in the app. | Bundled JSON locales (offline, type-checked keys) + optional **remote overrides** in `translations` table, fetched and merged at runtime. Admin edits overrides; no app release needed to fix a string. |
 | A8 | §2.1 prices/trial must be editable without code changes, but App Store prices are set in App Store Connect, not by us. | `subscription_plans` table (admin-editable) holds plan → RevenueCat entitlement/offering mapping, staff limits, displayed marketing price and trial length used by our own server-side trial. Actual charged price = store price (Apple rule); the paywall shows the localized store price from RevenueCat, the DB price is fallback/admin reference. |
 | A9 | Trial: store trial (introductory offer) vs. app trial. Apple requires the purchase flow for store trials. | **Server-side trial** starts at business creation (length from `platform_settings.trial_days`, default 14). After it, a paid plan via RevenueCat is required. This lets masters try without entering payment data and keeps the entitlement check fully server-side. |
@@ -46,12 +46,12 @@ EventKit, Google Cloud Vision OCR, PostHog, Sentry. 10 delivery stages, 28 end-t
 * Slot granularity 15 min (configurable 5/10/15/30), buffer between appointments 0 min (configurable).
 * Data retention: deleted accounts hard-deleted after 30 days; notification logs kept 13 months; audit logs 24 months; receipts per accounting needs (5 years in PL — user responsibility, we keep until deleted by user).
 
-### 0.4 Decisions that need your confirmation (work proceeds with the recommended option)
+### 0.4 Owner decisions (all confirmed 2026-12-03; Academy decisions in ACADEMY.md)
 
-1. **Push transport** — Expo Push Service (recommended) vs. own APNs/FCM sender.
-2. **Server-side trial length** — 14 days (recommended) vs. store introductory offer.
-3. **Admin panel stack** — Next.js app in this monorepo, deployed on Vercel (recommended).
-4. **Hosting region** — Supabase project in `eu-central-1` (Frankfurt) for GDPR (recommended).
+1. **Push transport** — ✅ confirmed by the owner (2026-12-03): Expo Push Service.
+2. **Server-side trial length** — ✅ confirmed by the owner (2026-12-03): 14 days, server-side, no card.
+3. **Admin panel stack** — ✅ confirmed by the owner (2026-12-03): Next.js web app in this monorepo, Vercel (EU).
+4. **Hosting region** — ✅ confirmed by the owner (2026-12-03): Supabase project in `eu-central-1` (Frankfurt).
 
 ## 1. System overview
 

@@ -22,6 +22,12 @@ or with client payments for services (§32.15) — separate tables, separate led
 | AC12 | User-generated paid content (Apple guideline 1.2; EU DSA notice-and-action). | Report button on lessons, reviews and creators; admin moderation with reasons logged; creator blocking hides all their lessons from the catalog **but buyers keep access** unless the content is removed for illegality/copyright (then refund via store mechanisms where possible). Creator terms + rights confirmation are required before the first submission. |
 | AC13 | Creator sees buyers? | Creators see aggregated sales, never buyer identities (column privileges on `academy_sales`). |
 
+### Owner confirmations
+* AC1 price-tier products — ✅ confirmed by the owner (2026-12-03).
+* AC7 Cloudflare Stream for video — ✅ confirmed by the owner (2026-12-03).
+* AC6 Stripe Connect (Express) for creator KYC & payouts — ✅ confirmed by the owner (2026-12-03).
+* AC8 professional account = any business membership, PRO subscription not required — ✅ confirmed by the owner (2026-12-03).
+
 ## 2. Purchase flow
 
 ```

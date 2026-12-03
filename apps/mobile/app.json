@@ -1,0 +1,73 @@
+{
+  "expo": {
+    "name": "NAILFLOW",
+    "slug": "nailflow",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "scheme": "nailflow",
+    "userInterfaceStyle": "automatic",
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "resizeMode": "contain",
+      "backgroundColor": "#F7F6F3"
+    },
+    "ios": {
+      "bundleIdentifier": "app.nailflow.ios",
+      "supportsTablet": false,
+      "usesAppleSignIn": true,
+      "associatedDomains": [
+        "applinks:nailflow.app"
+      ],
+      "infoPlist": {
+        "NSCameraUsageDescription": "NAILFLOW uses the camera to photograph receipts and finished nail work.",
+        "NSPhotoLibraryUsageDescription": "NAILFLOW lets you attach photos of your work and receipts.",
+        "NSCalendarsFullAccessUsageDescription": "NAILFLOW can add your appointments to the iPhone calendar.",
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "package": "app.nailflow.android",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "intentFilters": [
+        {
+          "action": "VIEW",
+          "autoVerify": true,
+          "data": [
+            {
+              "scheme": "https",
+              "host": "nailflow.app",
+              "pathPrefix": "/i"
+            }
+          ],
+          "category": [
+            "BROWSABLE",
+            "DEFAULT"
+          ]
+        }
+      ]
+    },
+    "plugins": [
+      "expo-router",
+      "expo-status-bar",
+      "expo-secure-store",
+      "expo-localization",
+      "expo-font",
+      "expo-image",
+      "@react-native-community/datetimepicker"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "extra": {
+      "router": {}
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    }
+  }
+}

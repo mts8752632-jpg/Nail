@@ -29,4 +29,5 @@ when its test gate is green in CI.
 | Stage | Status |
 |---|---|
 | 0 | ✅ done |
-| 1 | 🚧 in progress |
+| 1 | ✅ done |
+| 2 | ⏳ next |

@@ -4,6 +4,7 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 PGBIN="${PGBIN:-$(ls -d /usr/lib/postgresql/*/bin 2>/dev/null | sort -V | tail -1)}"
+[ -x "$PGBIN/psql" ] || PGBIN="$(dirname "$(command -v psql)")"
 DATA="$ROOT/.local/pg"
 PORT="${NF_DB_PORT:-54329}"
 DB="${NF_DB_NAME:-nailflow_test}"
@@ -14,6 +15,8 @@ pgctl() { "${RUNAS[@]}" "$PGBIN/pg_ctl" -D "$DATA" "$@"; }
 psql_() { "$PGBIN/psql" -h 127.0.0.1 -p "$PORT" -U postgres -v ON_ERROR_STOP=1 -q "$@"; }
 
 start() {
+  # CI: an external PostgreSQL service is provided (NF_DB_EXTERNAL=1); nothing to start.
+  if [ "${NF_DB_EXTERNAL:-0}" = "1" ]; then return 0; fi
   mkdir -p "$ROOT/.local"
   if [ ! -f "$DATA/PG_VERSION" ]; then
     mkdir -p "$DATA"; [ ${#RUNAS[@]} -gt 0 ] && chown -R postgres "$ROOT/.local"

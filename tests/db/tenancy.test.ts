@@ -1,5 +1,5 @@
-import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { admin, as, createClient, createMaster, createUser, expectError, pool, type TestUser } from './helpers';
+import { afterAll, beforeAll, describe, expect, it, onTestFinished } from 'vitest';
+import { admin, as, createClient, createMaster, createUser, expectError, pool, type TestUser, setBillingMode } from './helpers';
 
 afterAll(() => pool.end());
 
@@ -171,7 +171,9 @@ describe('staff role matrix', () => {
 });
 
 describe('subscription enforcement (decision A10)', () => {
-  it('an expired business becomes read-only but keeps read access', async () => {
+  it('an expired business becomes read-only but keeps read access (live billing)', async () => {
+    await setBillingMode('live');
+    onTestFinished(() => setBillingMode('free'));
     const M = await createMaster('Expiring');
     const c = await createClient(M.user, M.business.id, 'Before');
     await admin(`update public.subscriptions set status = 'expired', trial_ends_at = now() - interval '1 day' where business_id = $1`, [M.business.id]);

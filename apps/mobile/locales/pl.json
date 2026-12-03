@@ -155,7 +155,8 @@
     "NF_ACADEMY_INTENT_USED": "Ten zakup został już przetworzony.",
     "NF_ACADEMY_PAYOUT_NOT_VERIFIED": "Najpierw przejdź weryfikację wypłat.",
     "NF_ACADEMY_PAYOUT_TOO_SMALL": "Kwota jest niższa niż minimalna wypłata.",
-    "NF_ACADEMY_INSUFFICIENT_BALANCE": "Za mało środków na wypłatę."
+    "NF_ACADEMY_INSUFFICIENT_BALANCE": "Za mało środków na wypłatę.",
+    "NF_BILLING_DISABLED": "Płatności są wyłączone w trybie testowym — na razie wszystko jest bezpłatne."
   },
   "home": {
     "goodMorning": "Dzień dobry, {{name}}",
@@ -573,5 +574,9 @@
     "settings": "Ustawienia",
     "business": "Firma",
     "signOutTitle": "Wylogować się?"
+  },
+  "billing": {
+    "freeModeTitle": "Darmowy tryb testowy",
+    "freeModeBody": "Wszystkie funkcje są dostępne bez subskrypcji. Płatności, subskrypcje i płatne lekcje zostaną włączone później — teraz nic nie jest pobierane."
   }
 }

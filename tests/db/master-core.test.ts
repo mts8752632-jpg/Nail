@@ -2,8 +2,8 @@
  * Stage 2 — master core: availability engine (incl. DST), appointments (conflicts, statuses,
  * repeat), visits & income, calendar, CRM segments/metrics, client card, dashboard.
  */
-import { describe, expect, it } from 'vitest';
-import { admin, as, createClient, createMaster, createUser, expectError } from './helpers';
+import { describe, expect, it, onTestFinished } from 'vitest';
+import { admin, as, createClient, createMaster, createUser, expectError, setBillingMode } from './helpers';
 
 type Pro = Awaited<ReturnType<typeof createMaster>>;
 
@@ -168,7 +168,9 @@ describe('appointments', () => {
     await expectError(book(pro, c.id, '2027-01-05T13:00:00+01:00', [s.id]), 'NF_SERVICE_NOT_FOUND');
   });
 
-  it('expired subscription makes the calendar read-only', async () => {
+  it('expired subscription makes the calendar read-only (live billing)', async () => {
+    await setBillingMode('live');
+    onTestFinished(() => setBillingMode('free'));
     const pro = await createMaster();
     const c = await createClient(pro.user, pro.business.id);
     await admin(`update public.subscriptions set status = 'expired', trial_ends_at = now() - interval '1 day' where business_id = $1`, [pro.business.id]);

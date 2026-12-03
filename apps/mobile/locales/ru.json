@@ -155,7 +155,8 @@
     "NF_ACADEMY_INTENT_USED": "Эта покупка уже обработана.",
     "NF_ACADEMY_PAYOUT_NOT_VERIFIED": "Сначала пройдите верификацию для выплат.",
     "NF_ACADEMY_PAYOUT_TOO_SMALL": "Сумма меньше минимальной выплаты.",
-    "NF_ACADEMY_INSUFFICIENT_BALANCE": "Недостаточно средств для выплаты."
+    "NF_ACADEMY_INSUFFICIENT_BALANCE": "Недостаточно средств для выплаты.",
+    "NF_BILLING_DISABLED": "Оплата отключена в тестовом режиме — сейчас всё бесплатно."
   },
   "home": {
     "goodMorning": "Доброе утро, {{name}}",
@@ -573,5 +574,9 @@
     "settings": "Настройки",
     "business": "Бизнес",
     "signOutTitle": "Выйти из аккаунта?"
+  },
+  "billing": {
+    "freeModeTitle": "Бесплатный тестовый режим",
+    "freeModeBody": "Все функции доступны без подписки. Оплата, подписки и платные уроки будут включены позже — сейчас ничего не списывается."
   }
 }

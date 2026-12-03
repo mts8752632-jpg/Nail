@@ -50,6 +50,16 @@ All write RPCs are `SECURITY INVOKER` (RLS + entitlement apply); aggregate reads
 
 Direct table access (RLS) is used for simple CRUD: `clients`, `services`, `client_preferences`, `client_notes`, `client_health_notes`, `blocked_time`, `availability` (delete), `visit_photos` (+ storage `visit-photos`).
 
+## RPC — Billing mode (migration 1300)
+| Function | Caller | Purpose |
+|---|---|---|
+| `get_app_config()` | anon, authenticated | `{billing_mode: 'free'|'live', academy_video_provider, trial_days}` |
+| `academy_claim_free(p_course_id)` | professional, free mode | Adds a published lesson to the library without payment (`source = 'free_access'`). |
+| `academy_register_storage_video(p_course_id, p_path, p_duration_seconds)` | course creator | Registers a file uploaded to `academy-videos/<course_id>/…` as the ready lesson video. |
+| `app.enable_live_billing()` | **service role only** | Switch to paid mode; fresh trial for every business without a paid plan. |
+
+In free mode `academy_create_purchase_intent` and `academy_request_payout` answer `NF_BILLING_DISABLED`; lessons need no price tier to be submitted.
+
 ## Errors
 RPCs raise `P0001` with message = `NF_*` code (see `packages/shared/src/errors.ts`); the app shows `errors.<code>` from the locale files.
 Constraint violations are mapped too (`23P01` exclusion → `NF_APPOINTMENT_CONFLICT`, `42501` → `NF_FORBIDDEN`).

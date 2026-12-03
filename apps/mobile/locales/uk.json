@@ -155,7 +155,8 @@
     "NF_ACADEMY_INTENT_USED": "Цю покупку вже оброблено.",
     "NF_ACADEMY_PAYOUT_NOT_VERIFIED": "Спершу пройдіть верифікацію для виплат.",
     "NF_ACADEMY_PAYOUT_TOO_SMALL": "Сума менша за мінімальну виплату.",
-    "NF_ACADEMY_INSUFFICIENT_BALANCE": "Недостатньо коштів для виплати."
+    "NF_ACADEMY_INSUFFICIENT_BALANCE": "Недостатньо коштів для виплати.",
+    "NF_BILLING_DISABLED": "Оплату вимкнено в тестовому режимі — зараз усе безкоштовно."
   },
   "home": {
     "goodMorning": "Доброго ранку, {{name}}",
@@ -573,5 +574,9 @@
     "settings": "Налаштування",
     "business": "Бізнес",
     "signOutTitle": "Вийти з акаунта?"
+  },
+  "billing": {
+    "freeModeTitle": "Безкоштовний тестовий режим",
+    "freeModeBody": "Усі функції доступні без підписки. Оплату, підписки й платні уроки буде ввімкнено пізніше — зараз нічого не списується."
   }
 }

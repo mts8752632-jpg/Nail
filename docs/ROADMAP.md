@@ -19,6 +19,9 @@ when its test gate is green in CI.
 | 11 Academy apps | Edge `academy-verify`, `academy-store-notifications`, `academy-playback` (Cloudflare signed tokens), `academy-upload` (tus), Stream & Stripe Connect webhooks, daily release cron; UI: Discover, categories, search, lesson page, purchase/restore (StoreKit 2 / Play Billing via `react-native-iap`), My Library, player (`expo-video`, resume, screen-capture detection), Creator Studio (upload, draft, submit, sales, balance, payouts), reports; admin moderation queue | Verifier tests on signed fixtures; webhook idempotency; screen tests; E2E purchase in sandbox |
 | 10 Release | Admin panel, GDPR export/delete, retention jobs, perf, Sentry/PostHog, EAS build, store metadata | E2E (Maestro) of 28 scenarios on iOS simulator |
 
+While `billing_mode = 'free'`, stages 8 (paywall, RevenueCat) and 11 (store purchases, Cloudflare, Stripe payouts)
+are built and tested against `live` mode but stay invisible to users; Academy UI ships first with free lessons and Storage video.
+
 ## Parallelizable work
 
 * After Stage 1: **2 (master core)** and **6 (finance)** and **8 (monetization backend)** touch disjoint tables/RPCs.
@@ -34,5 +37,6 @@ when its test gate is green in CI.
 | 1 | ✅ done |
 | 1b Academy backend | ✅ done |
 | 2 Master core | ✅ done |
+| Free testing mode (billing off, money flows prepared) | ✅ done |
 | 3 Client app | ⏳ next |
 | 11 Academy apps | planned (after 8, shares the store/IAP plumbing) |

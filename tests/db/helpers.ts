@@ -97,3 +97,8 @@ export async function createClient(owner: TestUser, businessId: string, firstNam
   );
   return client;
 }
+
+/** Switches the global billing mode (DB test files run sequentially, see vitest.config.ts). */
+export async function setBillingMode(mode: 'free' | 'live') {
+  await admin(`update public.platform_settings set value = to_jsonb($1::text) where key = 'billing_mode'`, [mode]);
+}

@@ -3304,6 +3304,10 @@ export type Database = {
         Args: { p_display_name: string; p_bio: string; p_terms_version: string };
         Returns: Database['public']['Tables']['academy_creators']['Row'];
       };
+      academy_claim_free: {
+        Args: { p_course_id: string };
+        Returns: Database['public']['Tables']['academy_entitlements']['Row'];
+      };
       academy_create_purchase_intent: {
         Args: { p_course_id: string; p_store: Database['public']['Enums']['academy_store'] };
         Returns: Database['public']['Tables']['academy_purchase_intents']['Row'];
@@ -3311,6 +3315,10 @@ export type Database = {
       academy_moderate_course: {
         Args: { p_course_id: string; p_action: string; p_reason?: string };
         Returns: Database['public']['Tables']['academy_courses']['Row'];
+      };
+      academy_register_storage_video: {
+        Args: { p_course_id: string; p_path: string; p_duration_seconds: number };
+        Returns: Database['public']['Tables']['academy_course_assets']['Row'];
       };
       academy_reply_to_review: {
         Args: { p_review_id: string; p_reply: string };
@@ -3351,6 +3359,10 @@ export type Database = {
       create_business: {
         Args: { p_name: string; p_type?: Database['public']['Enums']['business_type']; p_country?: string; p_city?: string; p_currency?: string; p_timezone?: string; p_locale?: Database['public']['Enums']['app_locale']; p_display_name?: string; p_phone?: string };
         Returns: Database['public']['Tables']['businesses']['Row'];
+      };
+      get_app_config: {
+        Args: Record<PropertyKey, never>;
+        Returns: Json;
       };
       get_appointment: {
         Args: { p_appointment_id: string };

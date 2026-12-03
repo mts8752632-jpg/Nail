@@ -52,6 +52,14 @@ EventKit, Google Cloud Vision OCR, PostHog, Sentry. 10 delivery stages, 28 end-t
 2. **Server-side trial length** — ✅ confirmed by the owner (2026-12-03): 14 days, server-side, no card.
 3. **Admin panel stack** — ✅ confirmed by the owner (2026-12-03): Next.js web app in this monorepo, Vercel (EU).
 4. **Hosting region** — ✅ confirmed by the owner (2026-12-03): Supabase project in `eu-central-1` (Frankfurt).
+5. **Free testing mode first** — ✅ requested by the owner (2026-12-03): the first version runs without any payments.
+   `platform_settings.billing_mode = 'free'` (migration 1300, default): every business has full access with all features,
+   no paywall; Academy lessons are free for professionals (`academy_claim_free`), videos are stored in the private
+   Supabase Storage bucket `academy-videos`; purchase intents and payouts are refused by triggers (`NF_BILLING_DISABLED`),
+   so no money row can appear. All paid flows (RevenueCat subscriptions, store purchases, commission ledger, Stripe Connect
+   payouts, Cloudflare Stream) stay implemented and tested in `live` mode. Going live = `select app.enable_live_billing();`
+   (service role only): sets `live` and gives every business without a paid plan a fresh trial from that day.
+   Lessons claimed for free stay in their owners' libraries.
 
 ## 1. System overview
 

@@ -5,6 +5,7 @@ import { Alert, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { Card, Divider, ListRow, Screen, Select, Text, useToast } from '@/components/ui';
 import { useMyContext, useSetActiveRole, useSignOut, useUpdateProfileLocale } from '@/features/auth/api';
+import { useAppConfig } from '@/features/config/api';
 import { deviceLocale, setAppLocale } from '@/lib/i18n';
 import { errorMessage } from '@/lib/errors';
 import { usePreferencesStore } from '@/store/preferences';
@@ -25,6 +26,7 @@ export function MoreScreen() {
   const setActiveBusinessId = usePreferencesStore((s) => s.setActiveBusinessId);
   const syncEnabled = useCalendarSyncStore((s) => s.enabled);
   const memberships = ctx.data?.memberships ?? [];
+  const config = useAppConfig();
 
   const changeLocale = async (v: AppLocale | 'system') => {
     const next = v === 'system' ? null : v;
@@ -44,6 +46,13 @@ export function MoreScreen() {
       <Card padded={false}>
         <ListRow icon="person-circle-outline" title={ctx.data?.profile?.full_name ?? ''} subtitle={`${m.business_name} · ${t(`roles.${m.role}`)}`} />
       </Card>
+
+      {config.data?.billing_mode === 'free' ? (
+        <Card>
+          <Text variant="bodyStrong">{t('billing.freeModeTitle')}</Text>
+          <Text variant="footnote" tone="secondary">{t('billing.freeModeBody')}</Text>
+        </Card>
+      ) : null}
 
       <Text variant="subhead" tone="secondary">{t('more.work')}</Text>
       <Card padded={false}>

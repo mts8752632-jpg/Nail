@@ -155,7 +155,8 @@
     "NF_ACADEMY_INTENT_USED": "This purchase has already been processed.",
     "NF_ACADEMY_PAYOUT_NOT_VERIFIED": "Complete payout verification first.",
     "NF_ACADEMY_PAYOUT_TOO_SMALL": "The amount is below the minimum payout.",
-    "NF_ACADEMY_INSUFFICIENT_BALANCE": "Not enough balance for this payout."
+    "NF_ACADEMY_INSUFFICIENT_BALANCE": "Not enough balance for this payout.",
+    "NF_BILLING_DISABLED": "Payments are switched off in testing mode — everything is free for now."
   },
   "home": {
     "goodMorning": "Good morning, {{name}}",
@@ -573,5 +574,9 @@
     "settings": "Settings",
     "business": "Business",
     "signOutTitle": "Sign out?"
+  },
+  "billing": {
+    "freeModeTitle": "Free testing mode",
+    "freeModeBody": "All features are available without a subscription. Payments, subscriptions and paid lessons will be switched on later — nothing is charged now."
   }
 }

@@ -3,8 +3,12 @@
  * purchases, entitlements, refunds, commission ledger, payouts, reviews, reports, isolation.
  */
 import { randomUUID } from 'node:crypto';
-import { beforeAll, describe, expect, it } from 'vitest';
-import { admin, as, asAnon, createMaster, createUser, expectError, type TestUser } from './helpers';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { admin, as, asAnon, createMaster, createUser, expectError, setBillingMode, type TestUser } from './helpers';
+
+// Paid Academy (store purchases, ledgers, payouts) — production billing mode. Free mode: billing-mode.test.ts.
+beforeAll(() => setBillingMode('live'));
+afterAll(() => setBillingMode('free'));
 
 type Pro = Awaited<ReturnType<typeof createMaster>>;
 

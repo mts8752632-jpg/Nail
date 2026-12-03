@@ -7,6 +7,7 @@ import { ClientsScreen } from '@/features/master/screens/ClientsScreen';
 import { ServiceFormScreen } from '@/features/master/screens/ServiceFormScreen';
 import { WorkingHoursScreen } from '@/features/master/screens/WorkingHoursScreen';
 import { FinanceScreen } from '@/features/master/screens/FinanceScreen';
+import { MoreScreen } from '@/features/master/screens/MoreScreen';
 import { renderMaster as renderWithProviders } from './render';
 import { appointment, mockSupabase, myContext } from './supabaseMock';
 
@@ -146,5 +147,21 @@ describe('FinanceScreen', () => {
     mockSupabase({ rpc: { get_my_context: { data: myContext } }, tables: { financial_transactions: { data: [] } } });
     await renderWithProviders(<FinanceScreen />);
     expect(await screen.findByText('No income this month')).toBeTruthy();
+  });
+});
+
+describe('MoreScreen', () => {
+  it('tells the master that the app runs in the free testing mode', async () => {
+    mockSupabase({ rpc: { get_my_context: { data: myContext }, get_app_config: { data: { billing_mode: 'free', academy_video_provider: 'supabase_storage', trial_days: 14 } } } });
+    await renderWithProviders(<MoreScreen />);
+    expect(await screen.findByText('Free testing mode')).toBeTruthy();
+    expect(screen.getByText('Services and prices')).toBeTruthy();
+  });
+
+  it('shows no free-mode notice when billing is live', async () => {
+    mockSupabase({ rpc: { get_my_context: { data: myContext }, get_app_config: { data: { billing_mode: 'live', academy_video_provider: 'cloudflare_stream', trial_days: 14 } } } });
+    await renderWithProviders(<MoreScreen />);
+    expect(await screen.findByText('Services and prices')).toBeTruthy();
+    await waitFor(() => expect(screen.queryByText('Free testing mode')).toBeNull());
   });
 });

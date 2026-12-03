@@ -11,6 +11,23 @@ anything transactional. Edge Functions are used only for external providers and 
 | `get_my_context()` | authenticated | Boot payload: profile, memberships (with entitlement), client links, admin flag. |
 | `record_my_consent(p_type, p_granted, p_business_id?, p_document_version?)` | authenticated | Append a consent statement (account-level or business-scoped). |
 
+## RPC — Academy (stage 1b, see ACADEMY.md)
+| Function | Caller | Purpose |
+|---|---|---|
+| `academy_become_creator(p_display_name, p_bio, p_terms_version)` | professional | Create/update creator profile, accept creator terms. |
+| `academy_submit_for_review(p_course_id, p_change_summary?)` | creator | Snapshot the draft into a new version and send it to moderation (requires ready video, cover, category, tier, rights). |
+| `academy_archive_course(p_course_id)` | creator | Remove from catalog; buyers keep access. |
+| `academy_moderate_course(p_course_id, p_action, p_reason?)` | platform admin | `approved` / `rejected` / `changes_requested` / `unpublished` / `removed` (removed revokes access). |
+| `academy_set_creator_status(p_creator_id, p_status, p_reason)` | platform admin | Suspend / ban / restore a creator. |
+| `academy_create_purchase_intent(p_course_id, p_store)` | professional | Returns intent `{id, product_id}`; `id` is passed to the store as `appAccountToken` / `obfuscatedProfileId`. |
+| `academy_save_progress(p_course_id, p_position_seconds, p_duration_seconds?)` | owner | Resume position; completed at 95 %. |
+| `academy_request_payout(p_amount_minor, p_currency)` | creator | Reserve available balance for a payout (verified account, minimum). |
+| `academy_reply_to_review(p_review_id, p_reply)` | creator | Public reply to a review. |
+| `app.academy_grant_purchase(...)` | **service role only** (Edge `academy-verify`) | After store verification: purchase + entitlement + sale + commission + pending balance. Idempotent per store transaction. |
+| `app.academy_process_refund(...)` | service role (store notifications) | Revoke entitlement, negative commission line, balance adjustment. Idempotent. |
+| `app.academy_release_matured_sales(now)` | service role (daily cron) | pending → available after `academy_hold_days`. |
+| `app.academy_settle_payout(...)` | service role (Stripe webhook) | paid / failed. Idempotent. |
+
 ## Errors
 RPCs raise `P0001` with message = `NF_*` code (see `packages/shared/src/errors.ts`); the app shows `errors.<code>` from the locale files.
 Constraint violations are mapped too (`23P01` exclusion → `NF_APPOINTMENT_CONFLICT`, `42501` → `NF_FORBIDDEN`).

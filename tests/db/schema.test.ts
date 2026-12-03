@@ -44,7 +44,7 @@ describe('schema', () => {
         (select count(*) from pg_index i where i.indrelid = ('public.' || t.tablename)::regclass and i.indisprimary
           and array_length(i.indkey, 1) > 1) as composite
       from pg_tables t where t.schemaname = 'public'`);
-    const allowedNonUuid = new Set(['platform_settings', 'subscription_plans', 'app_versions', 'translations', 'notification_preferences', 'service_staff']);
+    const allowedNonUuid = new Set(['platform_settings', 'subscription_plans', 'app_versions', 'translations', 'notification_preferences', 'service_staff', 'academy_price_tiers']);
     const bad = rows.filter((r) => r.pk_type !== 'uuid' && !allowedNonUuid.has(r.tablename) && Number(r.composite) === 0);
     expect(bad).toEqual([]);
   });

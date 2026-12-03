@@ -6,6 +6,862 @@ export type Json = string | number | boolean | null | { [key: string]: Json | un
 export type Database = {
   public: {
     Tables: {
+      academy_categories: {
+        Row: {
+          id: string;
+          slug: string;
+          names: Json;
+          icon: string | null;
+          sort_order: number;
+          is_active: boolean;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          slug: string;
+          names: Json;
+          icon?: string | null;
+          sort_order?: number;
+          is_active?: boolean;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          slug?: string;
+          names?: Json;
+          icon?: string | null;
+          sort_order?: number;
+          is_active?: boolean;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
+      academy_commissions: {
+        Row: {
+          id: string;
+          sale_id: string;
+          creator_id: string;
+          kind: string;
+          creator_share_bps: number;
+          creator_amount_minor: number;
+          platform_amount_minor: number;
+          currency: string;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          sale_id: string;
+          creator_id: string;
+          kind: string;
+          creator_share_bps: number;
+          creator_amount_minor: number;
+          platform_amount_minor: number;
+          currency: string;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          sale_id?: string;
+          creator_id?: string;
+          kind?: string;
+          creator_share_bps?: number;
+          creator_amount_minor?: number;
+          platform_amount_minor?: number;
+          currency?: string;
+          created_at?: string;
+        };
+        Relationships: [];
+      };
+      academy_course_assets: {
+        Row: {
+          id: string;
+          course_id: string;
+          kind: string;
+          provider: string;
+          provider_asset_id: string | null;
+          upload_url_expires_at: string | null;
+          status: Database['public']['Enums']['academy_asset_status'];
+          duration_seconds: number | null;
+          size_bytes: number | null;
+          language: Database['public']['Enums']['app_locale'] | null;
+          error_message: string | null;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          course_id: string;
+          kind: string;
+          provider?: string;
+          provider_asset_id?: string | null;
+          upload_url_expires_at?: string | null;
+          status?: Database['public']['Enums']['academy_asset_status'];
+          duration_seconds?: number | null;
+          size_bytes?: number | null;
+          language?: Database['public']['Enums']['app_locale'] | null;
+          error_message?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          course_id?: string;
+          kind?: string;
+          provider?: string;
+          provider_asset_id?: string | null;
+          upload_url_expires_at?: string | null;
+          status?: Database['public']['Enums']['academy_asset_status'];
+          duration_seconds?: number | null;
+          size_bytes?: number | null;
+          language?: Database['public']['Enums']['app_locale'] | null;
+          error_message?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
+      academy_course_materials: {
+        Row: {
+          id: string;
+          course_id: string;
+          version_id: string | null;
+          name: string;
+          note: string | null;
+          sort_order: number;
+        };
+        Insert: {
+          id?: string;
+          course_id: string;
+          version_id?: string | null;
+          name: string;
+          note?: string | null;
+          sort_order?: number;
+        };
+        Update: {
+          id?: string;
+          course_id?: string;
+          version_id?: string | null;
+          name?: string;
+          note?: string | null;
+          sort_order?: number;
+        };
+        Relationships: [];
+      };
+      academy_course_versions: {
+        Row: {
+          id: string;
+          course_id: string;
+          version_no: number;
+          title: string;
+          description: string | null;
+          program: Json;
+          video_asset_id: string | null;
+          preview_asset_id: string | null;
+          duration_seconds: number | null;
+          change_summary: string | null;
+          status: string;
+          submitted_at: string | null;
+          reviewed_at: string | null;
+          published_at: string | null;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          course_id: string;
+          version_no: number;
+          title: string;
+          description?: string | null;
+          program?: Json;
+          video_asset_id?: string | null;
+          preview_asset_id?: string | null;
+          duration_seconds?: number | null;
+          change_summary?: string | null;
+          status?: string;
+          submitted_at?: string | null;
+          reviewed_at?: string | null;
+          published_at?: string | null;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          course_id?: string;
+          version_no?: number;
+          title?: string;
+          description?: string | null;
+          program?: Json;
+          video_asset_id?: string | null;
+          preview_asset_id?: string | null;
+          duration_seconds?: number | null;
+          change_summary?: string | null;
+          status?: string;
+          submitted_at?: string | null;
+          reviewed_at?: string | null;
+          published_at?: string | null;
+          created_at?: string;
+        };
+        Relationships: [];
+      };
+      academy_courses: {
+        Row: {
+          id: string;
+          creator_id: string;
+          category_id: string | null;
+          status: Database['public']['Enums']['academy_course_status'];
+          price_tier_code: string | null;
+          language: Database['public']['Enums']['app_locale'];
+          level: Database['public']['Enums']['academy_level'];
+          title: string;
+          description: string | null;
+          program: Json;
+          tags: string[];
+          cover_path: string | null;
+          show_purchase_count: boolean;
+          rights_confirmed_at: string | null;
+          published_version_id: string | null;
+          draft_version_id: string | null;
+          duration_seconds: number | null;
+          rating_avg: number | null;
+          rating_count: number;
+          purchase_count: number;
+          published_at: string | null;
+          archived_at: string | null;
+          search: unknown | null;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          creator_id: string;
+          category_id?: string | null;
+          status?: Database['public']['Enums']['academy_course_status'];
+          price_tier_code?: string | null;
+          language?: Database['public']['Enums']['app_locale'];
+          level?: Database['public']['Enums']['academy_level'];
+          title: string;
+          description?: string | null;
+          program?: Json;
+          tags?: string[];
+          cover_path?: string | null;
+          show_purchase_count?: boolean;
+          rights_confirmed_at?: string | null;
+          published_version_id?: string | null;
+          draft_version_id?: string | null;
+          duration_seconds?: number | null;
+          rating_avg?: number | null;
+          rating_count?: number;
+          purchase_count?: number;
+          published_at?: string | null;
+          archived_at?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          creator_id?: string;
+          category_id?: string | null;
+          status?: Database['public']['Enums']['academy_course_status'];
+          price_tier_code?: string | null;
+          language?: Database['public']['Enums']['app_locale'];
+          level?: Database['public']['Enums']['academy_level'];
+          title?: string;
+          description?: string | null;
+          program?: Json;
+          tags?: string[];
+          cover_path?: string | null;
+          show_purchase_count?: boolean;
+          rights_confirmed_at?: string | null;
+          published_version_id?: string | null;
+          draft_version_id?: string | null;
+          duration_seconds?: number | null;
+          rating_avg?: number | null;
+          rating_count?: number;
+          purchase_count?: number;
+          published_at?: string | null;
+          archived_at?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
+      academy_creator_balances: {
+        Row: {
+          creator_id: string;
+          currency: string;
+          pending_minor: number;
+          available_minor: number;
+          reserved_minor: number;
+          paid_out_minor: number;
+          updated_at: string;
+        };
+        Insert: {
+          creator_id: string;
+          currency: string;
+          pending_minor?: number;
+          available_minor?: number;
+          reserved_minor?: number;
+          paid_out_minor?: number;
+          updated_at?: string;
+        };
+        Update: {
+          creator_id?: string;
+          currency?: string;
+          pending_minor?: number;
+          available_minor?: number;
+          reserved_minor?: number;
+          paid_out_minor?: number;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
+      academy_creators: {
+        Row: {
+          id: string;
+          user_id: string;
+          display_name: string;
+          bio: string | null;
+          avatar_path: string | null;
+          status: Database['public']['Enums']['academy_creator_status'];
+          status_reason: string | null;
+          terms_version: string | null;
+          terms_accepted_at: string | null;
+          rating_avg: number | null;
+          rating_count: number;
+          sales_count: number;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          user_id: string;
+          display_name: string;
+          bio?: string | null;
+          avatar_path?: string | null;
+          status?: Database['public']['Enums']['academy_creator_status'];
+          status_reason?: string | null;
+          terms_version?: string | null;
+          terms_accepted_at?: string | null;
+          rating_avg?: number | null;
+          rating_count?: number;
+          sales_count?: number;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          user_id?: string;
+          display_name?: string;
+          bio?: string | null;
+          avatar_path?: string | null;
+          status?: Database['public']['Enums']['academy_creator_status'];
+          status_reason?: string | null;
+          terms_version?: string | null;
+          terms_accepted_at?: string | null;
+          rating_avg?: number | null;
+          rating_count?: number;
+          sales_count?: number;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
+      academy_entitlements: {
+        Row: {
+          id: string;
+          user_id: string;
+          course_id: string;
+          purchase_id: string | null;
+          source: string;
+          granted_at: string;
+          revoked_at: string | null;
+          revoke_reason: string | null;
+        };
+        Insert: {
+          id?: string;
+          user_id: string;
+          course_id: string;
+          purchase_id?: string | null;
+          source: string;
+          granted_at?: string;
+          revoked_at?: string | null;
+          revoke_reason?: string | null;
+        };
+        Update: {
+          id?: string;
+          user_id?: string;
+          course_id?: string;
+          purchase_id?: string | null;
+          source?: string;
+          granted_at?: string;
+          revoked_at?: string | null;
+          revoke_reason?: string | null;
+        };
+        Relationships: [];
+      };
+      academy_moderation: {
+        Row: {
+          id: string;
+          course_id: string | null;
+          version_id: string | null;
+          creator_id: string | null;
+          action: string;
+          actor_id: string | null;
+          reason: string | null;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          course_id?: string | null;
+          version_id?: string | null;
+          creator_id?: string | null;
+          action: string;
+          actor_id?: string | null;
+          reason?: string | null;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          course_id?: string | null;
+          version_id?: string | null;
+          creator_id?: string | null;
+          action?: string;
+          actor_id?: string | null;
+          reason?: string | null;
+          created_at?: string;
+        };
+        Relationships: [];
+      };
+      academy_payout_accounts: {
+        Row: {
+          id: string;
+          creator_id: string;
+          provider: string;
+          provider_account_id: string | null;
+          status: string;
+          payouts_enabled: boolean;
+          seller_type: string | null;
+          legal_name: string | null;
+          date_of_birth: string | null;
+          tax_id: string | null;
+          vat_number: string | null;
+          address: Json | null;
+          country: string | null;
+          payout_currency: string;
+          verified_at: string | null;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          creator_id: string;
+          provider?: string;
+          provider_account_id?: string | null;
+          status?: string;
+          payouts_enabled?: boolean;
+          seller_type?: string | null;
+          legal_name?: string | null;
+          date_of_birth?: string | null;
+          tax_id?: string | null;
+          vat_number?: string | null;
+          address?: Json | null;
+          country?: string | null;
+          payout_currency?: string;
+          verified_at?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          creator_id?: string;
+          provider?: string;
+          provider_account_id?: string | null;
+          status?: string;
+          payouts_enabled?: boolean;
+          seller_type?: string | null;
+          legal_name?: string | null;
+          date_of_birth?: string | null;
+          tax_id?: string | null;
+          vat_number?: string | null;
+          address?: Json | null;
+          country?: string | null;
+          payout_currency?: string;
+          verified_at?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
+      academy_payouts: {
+        Row: {
+          id: string;
+          creator_id: string;
+          payout_account_id: string;
+          amount_minor: number;
+          currency: string;
+          status: Database['public']['Enums']['academy_payout_status'];
+          provider_payout_id: string | null;
+          failure_reason: string | null;
+          requested_at: string;
+          paid_at: string | null;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          creator_id: string;
+          payout_account_id: string;
+          amount_minor: number;
+          currency: string;
+          status?: Database['public']['Enums']['academy_payout_status'];
+          provider_payout_id?: string | null;
+          failure_reason?: string | null;
+          requested_at?: string;
+          paid_at?: string | null;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          creator_id?: string;
+          payout_account_id?: string;
+          amount_minor?: number;
+          currency?: string;
+          status?: Database['public']['Enums']['academy_payout_status'];
+          provider_payout_id?: string | null;
+          failure_reason?: string | null;
+          requested_at?: string;
+          paid_at?: string | null;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
+      academy_price_tiers: {
+        Row: {
+          code: string;
+          reference_price_minor: number;
+          reference_currency: string;
+          app_store_product_id: string;
+          play_store_product_id: string;
+          is_active: boolean;
+          sort_order: number;
+        };
+        Insert: {
+          code: string;
+          reference_price_minor: number;
+          reference_currency?: string;
+          app_store_product_id: string;
+          play_store_product_id: string;
+          is_active?: boolean;
+          sort_order?: number;
+        };
+        Update: {
+          code?: string;
+          reference_price_minor?: number;
+          reference_currency?: string;
+          app_store_product_id?: string;
+          play_store_product_id?: string;
+          is_active?: boolean;
+          sort_order?: number;
+        };
+        Relationships: [];
+      };
+      academy_purchase_intents: {
+        Row: {
+          id: string;
+          user_id: string;
+          course_id: string;
+          store: Database['public']['Enums']['academy_store'];
+          product_id: string;
+          status: string;
+          expires_at: string;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          user_id: string;
+          course_id: string;
+          store: Database['public']['Enums']['academy_store'];
+          product_id: string;
+          status?: string;
+          expires_at?: string;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          user_id?: string;
+          course_id?: string;
+          store?: Database['public']['Enums']['academy_store'];
+          product_id?: string;
+          status?: string;
+          expires_at?: string;
+          created_at?: string;
+        };
+        Relationships: [];
+      };
+      academy_purchases: {
+        Row: {
+          id: string;
+          user_id: string;
+          course_id: string;
+          version_id: string | null;
+          intent_id: string | null;
+          store: Database['public']['Enums']['academy_store'];
+          product_id: string;
+          store_transaction_id: string;
+          original_transaction_id: string | null;
+          storefront: string | null;
+          price_minor: number;
+          currency: string;
+          status: string;
+          purchased_at: string;
+          verified_at: string;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          user_id: string;
+          course_id: string;
+          version_id?: string | null;
+          intent_id?: string | null;
+          store: Database['public']['Enums']['academy_store'];
+          product_id: string;
+          store_transaction_id: string;
+          original_transaction_id?: string | null;
+          storefront?: string | null;
+          price_minor: number;
+          currency: string;
+          status?: string;
+          purchased_at: string;
+          verified_at?: string;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          user_id?: string;
+          course_id?: string;
+          version_id?: string | null;
+          intent_id?: string | null;
+          store?: Database['public']['Enums']['academy_store'];
+          product_id?: string;
+          store_transaction_id?: string;
+          original_transaction_id?: string | null;
+          storefront?: string | null;
+          price_minor?: number;
+          currency?: string;
+          status?: string;
+          purchased_at?: string;
+          verified_at?: string;
+          created_at?: string;
+        };
+        Relationships: [];
+      };
+      academy_refunds: {
+        Row: {
+          id: string;
+          purchase_id: string;
+          sale_id: string | null;
+          store_notification_id: string | null;
+          amount_minor: number;
+          currency: string;
+          reason: string | null;
+          refunded_at: string;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          purchase_id: string;
+          sale_id?: string | null;
+          store_notification_id?: string | null;
+          amount_minor: number;
+          currency: string;
+          reason?: string | null;
+          refunded_at: string;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          purchase_id?: string;
+          sale_id?: string | null;
+          store_notification_id?: string | null;
+          amount_minor?: number;
+          currency?: string;
+          reason?: string | null;
+          refunded_at?: string;
+          created_at?: string;
+        };
+        Relationships: [];
+      };
+      academy_reports: {
+        Row: {
+          id: string;
+          reporter_id: string;
+          target_type: string;
+          target_id: string;
+          reason: string;
+          body: string | null;
+          status: Database['public']['Enums']['academy_report_status'];
+          resolution: string | null;
+          handled_by: string | null;
+          handled_at: string | null;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          reporter_id: string;
+          target_type: string;
+          target_id: string;
+          reason: string;
+          body?: string | null;
+          status?: Database['public']['Enums']['academy_report_status'];
+          resolution?: string | null;
+          handled_by?: string | null;
+          handled_at?: string | null;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          reporter_id?: string;
+          target_type?: string;
+          target_id?: string;
+          reason?: string;
+          body?: string | null;
+          status?: Database['public']['Enums']['academy_report_status'];
+          resolution?: string | null;
+          handled_by?: string | null;
+          handled_at?: string | null;
+          created_at?: string;
+        };
+        Relationships: [];
+      };
+      academy_reviews: {
+        Row: {
+          id: string;
+          course_id: string;
+          user_id: string;
+          author_name: string;
+          rating: number;
+          body: string | null;
+          status: string;
+          creator_reply: string | null;
+          creator_replied_at: string | null;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          course_id: string;
+          user_id: string;
+          author_name: string;
+          rating: number;
+          body?: string | null;
+          status?: string;
+          creator_reply?: string | null;
+          creator_replied_at?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          course_id?: string;
+          user_id?: string;
+          author_name?: string;
+          rating?: number;
+          body?: string | null;
+          status?: string;
+          creator_reply?: string | null;
+          creator_replied_at?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
+      academy_sales: {
+        Row: {
+          id: string;
+          purchase_id: string;
+          course_id: string;
+          creator_id: string;
+          buyer_id: string;
+          store: Database['public']['Enums']['academy_store'];
+          gross_minor: number;
+          tax_minor: number;
+          store_fee_minor: number;
+          distributable_minor: number;
+          currency: string;
+          status: Database['public']['Enums']['academy_sale_status'];
+          available_at: string;
+          sold_at: string;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          purchase_id: string;
+          course_id: string;
+          creator_id: string;
+          buyer_id: string;
+          store: Database['public']['Enums']['academy_store'];
+          gross_minor: number;
+          tax_minor?: number;
+          store_fee_minor: number;
+          distributable_minor: number;
+          currency: string;
+          status?: Database['public']['Enums']['academy_sale_status'];
+          available_at: string;
+          sold_at: string;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          purchase_id?: string;
+          course_id?: string;
+          creator_id?: string;
+          buyer_id?: string;
+          store?: Database['public']['Enums']['academy_store'];
+          gross_minor?: number;
+          tax_minor?: number;
+          store_fee_minor?: number;
+          distributable_minor?: number;
+          currency?: string;
+          status?: Database['public']['Enums']['academy_sale_status'];
+          available_at?: string;
+          sold_at?: string;
+          created_at?: string;
+        };
+        Relationships: [];
+      };
+      academy_watch_progress: {
+        Row: {
+          user_id: string;
+          course_id: string;
+          version_id: string | null;
+          position_seconds: number;
+          duration_seconds: number | null;
+          completed: boolean;
+          watch_count: number;
+          last_watched_at: string;
+        };
+        Insert: {
+          user_id: string;
+          course_id: string;
+          version_id?: string | null;
+          position_seconds?: number;
+          duration_seconds?: number | null;
+          completed?: boolean;
+          watch_count?: number;
+          last_watched_at?: string;
+        };
+        Update: {
+          user_id?: string;
+          course_id?: string;
+          version_id?: string | null;
+          position_seconds?: number;
+          duration_seconds?: number | null;
+          completed?: boolean;
+          watch_count?: number;
+          last_watched_at?: string;
+        };
+        Relationships: [];
+      };
       admin_access_grants: {
         Row: {
           id: string;
@@ -2265,6 +3121,42 @@ export type Database = {
     };
     Views: { [_ in never]: never };
     Functions: {
+      academy_archive_course: {
+        Args: { p_course_id: string };
+        Returns: undefined;
+      };
+      academy_become_creator: {
+        Args: { p_display_name: string; p_bio: string; p_terms_version: string };
+        Returns: Database['public']['Tables']['academy_creators']['Row'];
+      };
+      academy_create_purchase_intent: {
+        Args: { p_course_id: string; p_store: Database['public']['Enums']['academy_store'] };
+        Returns: Database['public']['Tables']['academy_purchase_intents']['Row'];
+      };
+      academy_moderate_course: {
+        Args: { p_course_id: string; p_action: string; p_reason?: string };
+        Returns: Database['public']['Tables']['academy_courses']['Row'];
+      };
+      academy_reply_to_review: {
+        Args: { p_review_id: string; p_reply: string };
+        Returns: undefined;
+      };
+      academy_request_payout: {
+        Args: { p_amount_minor: number; p_currency?: string };
+        Returns: Database['public']['Tables']['academy_payouts']['Row'];
+      };
+      academy_save_progress: {
+        Args: { p_course_id: string; p_position_seconds: number; p_duration_seconds?: number };
+        Returns: Database['public']['Tables']['academy_watch_progress']['Row'];
+      };
+      academy_set_creator_status: {
+        Args: { p_creator_id: string; p_status: Database['public']['Enums']['academy_creator_status']; p_reason: string };
+        Returns: undefined;
+      };
+      academy_submit_for_review: {
+        Args: { p_course_id: string; p_change_summary?: string };
+        Returns: Database['public']['Tables']['academy_course_versions']['Row'];
+      };
       create_business: {
         Args: { p_name: string; p_type?: Database['public']['Enums']['business_type']; p_country?: string; p_city?: string; p_currency?: string; p_timezone?: string; p_locale?: Database['public']['Enums']['app_locale']; p_display_name?: string; p_phone?: string };
         Returns: Database['public']['Tables']['businesses']['Row'];
@@ -2283,6 +3175,14 @@ export type Database = {
       };
     };
     Enums: {
+      academy_asset_status: 'awaiting_upload' | 'uploading' | 'processing' | 'ready' | 'errored';
+      academy_course_status: 'draft' | 'uploading' | 'processing' | 'under_review' | 'published' | 'rejected' | 'archived';
+      academy_creator_status: 'active' | 'suspended' | 'banned';
+      academy_level: 'beginner' | 'intermediate' | 'advanced';
+      academy_payout_status: 'requested' | 'processing' | 'paid' | 'failed' | 'cancelled';
+      academy_report_status: 'open' | 'in_review' | 'resolved' | 'rejected';
+      academy_sale_status: 'pending' | 'available' | 'reversed';
+      academy_store: 'app_store' | 'play_store';
       actor_type: 'master' | 'client' | 'system' | 'admin';
       app_locale: 'ru' | 'pl' | 'en' | 'uk';
       appointment_source: 'master' | 'online' | 'telegram' | 'import';

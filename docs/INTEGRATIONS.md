@@ -21,6 +21,11 @@ If a key is missing the adapter returns `NF_INTEGRATION_NOT_CONFIGURED` and the 
 | 11 | **Legal texts**: Terms of Use, Privacy Policy (PL/EN/RU/UK), DPA for masters (they are data controllers of their clients' data) | website | App Store review, GDPR |
 | 12 | Later: **Stripe / Przelewy24** accounts | Edge secrets | client payments & deposits (separate stage) |
 | 13 | Google Play Console account + FCM (Firebase) project | EAS / Expo | Android release |
+| 14 | **Academy IAP products**: App Store Connect + Play products `academy_tier_299 … academy_tier_4999` (8 price points, table `academy_price_tiers`); Apple Small Business Program enrolment (15 % fee) | store consoles | Academy purchases |
+| 15 | **App Store Server API** key (Issuer ID, Key ID, .p8) + App Store Server Notifications v2 URL → Edge `academy-store-notifications`; **Google Play** service account with Android Publisher API + Real-time developer notifications (Pub/Sub) | Edge secrets `APPSTORE_ISSUER_ID`, `APPSTORE_KEY_ID`, `APPSTORE_PRIVATE_KEY`, `PLAY_SERVICE_ACCOUNT` | server verification of Academy purchases & refunds |
+| 16 | **Cloudflare Stream** account → account ID, API token (Stream:Edit), signing key (for signed playback tokens), webhook secret | Edge secrets `CF_ACCOUNT_ID`, `CF_STREAM_TOKEN`, `CF_STREAM_SIGNING_KEY_ID/JWK`, `CF_STREAM_WEBHOOK_SECRET` | Academy video upload & protected playback |
+| 17 | **Stripe Connect** (Express) platform account, EU → secret key, Connect webhook secret | Edge secrets `STRIPE_SECRET_KEY`, `STRIPE_CONNECT_WEBHOOK_SECRET` | Academy creator onboarding (KYC) & payouts |
+| 18 | **Creator terms** (author agreement, rights warranty, 80/20 split, payout rules) + DAC7 notice in 4 languages | website | Academy Creator Studio |
 
 ## Providers
 | Provider | Use | Notes |

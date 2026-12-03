@@ -15,6 +15,8 @@ when its test gate is green in CI.
 | 7 Analytics | KPI RPCs with period comparison, charts, top clients, export CSV/XLSX/PDF | KPI correctness on seeded dataset |
 | 8 Monetization | Plans config, server trial, RevenueCat SDK + webhook, entitlement enforcement, paywall, restore | Webhook state-machine tests; RLS write-block when expired |
 | 9 Salons | Team invites, roles matrix, shared/personal calendars, assignment, per-staff stats, Studio seat limits | Role matrix tests |
+| 1b Academy backend | §32 schema, RLS, ledgers, purchase/refund/payout/moderation functions | 23 DB scenarios (visibility, server-only grant, idempotency, refunds, hold period, payouts, reviews, reports, blocking, versions) |
+| 11 Academy apps | Edge `academy-verify`, `academy-store-notifications`, `academy-playback` (Cloudflare signed tokens), `academy-upload` (tus), Stream & Stripe Connect webhooks, daily release cron; UI: Discover, categories, search, lesson page, purchase/restore (StoreKit 2 / Play Billing via `react-native-iap`), My Library, player (`expo-video`, resume, screen-capture detection), Creator Studio (upload, draft, submit, sales, balance, payouts), reports; admin moderation queue | Verifier tests on signed fixtures; webhook idempotency; screen tests; E2E purchase in sandbox |
 | 10 Release | Admin panel, GDPR export/delete, retention jobs, perf, Sentry/PostHog, EAS build, store metadata | E2E (Maestro) of 28 scenarios on iOS simulator |
 
 ## Parallelizable work
@@ -30,4 +32,6 @@ when its test gate is green in CI.
 |---|---|
 | 0 | ✅ done |
 | 1 | ✅ done |
+| 1b Academy backend | ✅ done |
 | 2 | ⏳ next |
+| 11 Academy apps | planned (after 8, shares the store/IAP plumbing) |

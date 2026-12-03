@@ -1,0 +1,72 @@
+# NAILFLOW — Screen map & UX flows
+
+Every screen implements five states: **Loading · Empty · Error (retry) · Success feedback · Normal** (spec §25).
+Route paths are expo-router paths inside `apps/mobile/app`.
+
+## Common
+
+| Screen | Route | Backend |
+|---|---|---|
+| Splash | native splash + `app/index.tsx` (session restore, role redirect) | `auth.getSession`, `profiles` |
+| Language | `(auth)/language` | local + `profiles.locale` |
+| Onboarding | `(auth)/onboarding` | — |
+| Role choice «Кто вы?» | `(auth)/role` | — |
+| Sign up (master) | `(auth)/sign-up-master` | `auth.signUp` → `create_business` RPC |
+| Sign up (client) | `(auth)/sign-up-client` | `auth.signUp`/OTP → `profiles` |
+| Sign in | `(auth)/sign-in` | `auth.signInWithPassword`, Apple |
+| Password recovery | `(auth)/forgot-password`, `(auth)/reset-password` | `auth.resetPasswordForEmail`, `auth.updateUser` |
+| Notification center | `notifications` | `in_app_notifications` |
+| Account settings | `account` | `profiles`, `consent_records`, GDPR RPCs |
+| Invite landing | `invite/[code]` (universal link) | `get_business_public_profile`, `link_client_to_business` |
+
+## Master (tab bar: Главная · Календарь · Клиентки · Финансы · Ещё)
+
+| Screen | Route |
+|---|---|
+| Dashboard | `(master)/(tabs)/index` |
+| Calendar day/week/month | `(master)/(tabs)/calendar` (segmented view) |
+| New / Edit appointment | `(master)/appointment/new`, `(master)/appointment/[id]/edit` |
+| Appointment details | `(master)/appointment/[id]` (status actions, complete + payment, photos, repeat) |
+| Client list + segments | `(master)/(tabs)/clients` |
+| Client details | `(master)/client/[id]` (tabs: profile, preferences, visits, notes, metrics) |
+| Client preferences | `(master)/client/[id]/preferences` |
+| Visit history | `(master)/client/[id]/visits` |
+| Add client | `(master)/client/new` |
+| Finance overview / Budget | `(master)/(tabs)/finance` |
+| Revenue | `(master)/finance/revenue` |
+| Expenses + Add expense | `(master)/finance/expenses`, `(master)/finance/expense/new` |
+| OCR receipt review | `(master)/finance/receipt-review` |
+| Recurring expenses | `(master)/finance/recurring` |
+| More | `(master)/(tabs)/more` |
+| Marketing / Campaign builder | `(master)/marketing`, `(master)/marketing/campaign/new` |
+| Loyalty / Referral settings | `(master)/marketing/loyalty` |
+| Analytics + Export | `(master)/analytics` |
+| Services & prices | `(master)/services`, `(master)/services/[id]` |
+| Working hours / time off | `(master)/schedule` |
+| Notification settings / Templates | `(master)/settings/notifications`, `(master)/settings/templates` |
+| Integrations (Telegram, SMS, Calendar) | `(master)/settings/integrations` |
+| Subscription / Paywall | `(master)/subscription` |
+| Business settings / Booking rules | `(master)/settings/business`, `(master)/settings/booking-rules` |
+| Invite (link + QR) | `(master)/invite` |
+| Team management | `(master)/team` |
+
+## Client (tab bar: Главная · Запись · Мои визиты · Бонусы · Профиль)
+
+| Screen | Route |
+|---|---|
+| Client dashboard | `(client)/(tabs)/index` |
+| Master profile | `(client)/master/[businessId]` |
+| Service list → Booking calendar → Slots → Confirmation | `(client)/book/[businessId]` (stepper) |
+| Appointment details (confirm / reschedule / cancel) | `(client)/appointment/[id]` |
+| My visits + gallery | `(client)/(tabs)/visits` |
+| Loyalty / rewards / referral | `(client)/(tabs)/bonuses` |
+| Profile, notification prefs, consents, linked masters, export/delete | `(client)/(tabs)/profile` |
+
+## Core flows
+
+1. **Master onboarding:** role → sign-up form → email verification → business wizard (business, services template, working hours) → dashboard (trial started server-side).
+2. **Client onboarding via invite:** QR/link `nailflow.app/i/<code>` → app (or store) → invite landing shows master profile → sign up (name + phone/email) → confirm link → book.
+3. **Booking:** service → date (days with free slots highlighted) → slot → confirm → `book_appointment` RPC → master notified.
+4. **Reminder loop:** cron enqueues → dispatcher picks channel → client taps «Приду» / «Нужно перенести» → status updated → master notified.
+5. **Visit completion:** appointment → «Завершить» → payment sheet → photos → history + metrics + loyalty accrual.
+6. **Expense via receipt:** camera → upload → OCR → review form (prefilled, editable) → save.

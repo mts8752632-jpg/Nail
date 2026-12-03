@@ -1,0 +1,24 @@
+{
+  "name": "nailflow",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "pnpm@10.28.0",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "db:start": "bash scripts/db/local.sh start",
+    "db:reset": "bash scripts/db/local.sh reset",
+    "db:stop": "bash scripts/db/local.sh stop",
+    "test:db": "bash scripts/db/local.sh reset && vitest run --config tests/db/vitest.config.ts",
+    "test:shared": "pnpm --filter @nailflow/shared test",
+    "test:functions": "pnpm --filter @nailflow/functions test",
+    "test:mobile": "pnpm --filter @nailflow/mobile test",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm test:shared && pnpm test:functions && pnpm test:db && pnpm test:mobile"
+  },
+  "devDependencies": {
+    "pg": "^8.23.1",
+    "@types/pg": "^8.15.0",
+    "vitest": "^5.1.2",
+    "typescript": "~5.9.0"
+  }
+}

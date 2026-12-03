@@ -58,7 +58,20 @@
       "expo-localization",
       "expo-font",
       "expo-image",
-      "@react-native-community/datetimepicker"
+      "@react-native-community/datetimepicker",
+      [
+        "expo-calendar",
+        {
+          "calendarPermission": "NAILFLOW can add your appointments to the iPhone calendar."
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "NAILFLOW lets you attach photos of your work and receipts.",
+          "cameraPermission": "NAILFLOW uses the camera to photograph receipts and finished nail work."
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true

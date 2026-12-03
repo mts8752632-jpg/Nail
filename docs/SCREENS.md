@@ -28,11 +28,11 @@ Route paths are expo-router paths inside `apps/mobile/app`.
 | New / Edit appointment | `(master)/appointment/new`, `(master)/appointment/[id]/edit` |
 | Appointment details | `(master)/appointment/[id]` (status actions, complete + payment, photos, repeat) |
 | Client list + segments | `(master)/(tabs)/clients` |
-| Client details | `(master)/client/[id]` (tabs: profile, preferences, visits, notes, metrics) |
+| Client details | `(master)/client/[id]` (metrics, contacts, preferences, notes, health — consent-gated, upcoming, visits with photos) |
+| Edit client | `(master)/client/[id]/edit` |
 | Client preferences | `(master)/client/[id]/preferences` |
-| Visit history | `(master)/client/[id]/visits` |
 | Add client | `(master)/client/new` |
-| Finance overview / Budget | `(master)/(tabs)/finance` |
+| Finance overview / Budget | `(master)/(tabs)/finance` (stage 2: monthly income from completed visits; expenses & budget in stage 6) |
 | Revenue | `(master)/finance/revenue` |
 | Expenses + Add expense | `(master)/finance/expenses`, `(master)/finance/expense/new` |
 | OCR receipt review | `(master)/finance/receipt-review` |
@@ -42,7 +42,10 @@ Route paths are expo-router paths inside `apps/mobile/app`.
 | Loyalty / Referral settings | `(master)/marketing/loyalty` |
 | Analytics + Export | `(master)/analytics` |
 | Services & prices | `(master)/services`, `(master)/services/[id]` |
-| Working hours / time off | `(master)/schedule` |
+| Working hours | `(master)/schedule/hours` |
+| Time off & date exceptions | `(master)/schedule/time-off` |
+| iPhone calendar sync | `(master)/settings/calendar-sync` |
+| Notifications | `(master)/notifications` |
 | Notification settings / Templates | `(master)/settings/notifications`, `(master)/settings/templates` |
 | Integrations (Telegram, SMS, Calendar) | `(master)/settings/integrations` |
 | Subscription / Paywall | `(master)/subscription` |

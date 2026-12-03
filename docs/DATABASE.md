@@ -23,6 +23,7 @@ PostgreSQL (Supabase). Migrations: `supabase/migrations/*.sql`, applied in filen
 | 0900 storage | buckets `public-media`, `visit-photos`, `receipts`, `exports` + object policies |
 | 1000 rpc_identity | `create_business`, `set_active_role`, `get_my_context`, `record_my_consent` |
 | 1100 academy | NAILFLOW ACADEMY (§32, see ACADEMY.md): 18 spec tables + `academy_price_tiers`, `academy_purchase_intents`; 16 categories seeded in 4 languages; guards (status machine, counters, reviews), rating aggregates; purchase / refund / payout ledgers; Creator Studio, moderation, purchase, progress and payout RPCs; RLS on every table, `buyer_id` hidden from creators by column privileges |
+| 1200 master_core | Stage 2: availability engine (`app.staff_work_intervals`, `app.staff_busy`, `app.compute_slots`), working hours / date exceptions, appointment write RPCs (idempotent create, update, status, complete visit, weekly series), calendar / appointment / CRM / dashboard read models, client metrics and segments (business time zone). No blanket grants: execute is granted per public RPC signature. |
 
 ## Spec §19 entity mapping
 `users` → `auth.users` (decision A1). All other 36 entities exist under their spec names; additional tables:

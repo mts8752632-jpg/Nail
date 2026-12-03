@@ -9,7 +9,7 @@ import { useAuthStore } from '@/store/auth';
 
 export type Membership = {
   member_id: string; business_id: string; business_name: string; role: 'owner' | 'admin' | 'master' | 'receptionist';
-  currency: string; timezone: string; type: 'solo' | 'salon'; has_access: boolean;
+  currency: string; timezone: string; type: 'solo' | 'salon'; country: string; has_access: boolean;
   subscription_status: string | null; plan_code: string | null; trial_ends_at: string | null;
 };
 export type ClientLink = { client_id: string; business_id: string; business_name: string; avatar_path: string | null; currency: string; timezone: string };
@@ -170,4 +170,19 @@ export function useSignOut() {
 export async function exchangeAuthCode(code: string) {
   const { error } = await supabase.auth.exchangeCodeForSession(code);
   if (error) throw error;
+}
+
+/** Saves the interface language on the profile (used for server-side push/email texts, spec §23). */
+export function useUpdateProfileLocale() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: async (locale: AppLocale) => {
+      const { data: auth } = await supabase.auth.getSession();
+      const uid = auth.session?.user.id;
+      if (!uid) throw new Error('NF_UNAUTHENTICATED');
+      const { error } = await supabase.from('profiles').update({ locale }).eq('id', uid);
+      if (error) throw error;
+    },
+    onSuccess: () => qc.invalidateQueries({ queryKey: authKeys.context }),
+  });
 }

@@ -32,3 +32,26 @@ jest.mock('react-native-reanimated', () => {
   const Animated = { View, createAnimatedComponent: (c: unknown) => c };
   return { __esModule: true, default: Animated, FadeIn: preset(), FadeOut: preset(), FadeInUp: preset(), FadeOutUp: preset(), FadeInDown: preset() };
 });
+
+// Native modules used by the master area (device calendar, photo library, date/time picker, images).
+jest.mock('expo-calendar/legacy', () => ({
+  EntityTypes: { EVENT: 'event' },
+  requestCalendarPermissionsAsync: jest.fn(async () => ({ status: 'granted' })),
+  getCalendarsAsync: jest.fn(async () => [{ id: 'cal-1', title: 'Work', color: '#C2185B', allowsModifications: true, source: { name: 'iCloud' } }]),
+  getDefaultCalendarAsync: jest.fn(async () => ({ id: 'cal-1' })),
+  createEventAsync: jest.fn(async () => 'event-1'),
+  updateEventAsync: jest.fn(async () => undefined),
+  deleteEventAsync: jest.fn(async () => undefined),
+}));
+jest.mock('expo-image-picker', () => ({
+  requestMediaLibraryPermissionsAsync: jest.fn(async () => ({ granted: true })),
+  launchImageLibraryAsync: jest.fn(async () => ({ canceled: true, assets: null })),
+}));
+jest.mock('@react-native-community/datetimepicker', () => {
+  const { View } = require('react-native');
+  return { __esModule: true, default: View };
+});
+jest.mock('expo-image', () => {
+  const { View } = require('react-native');
+  return { Image: View };
+});

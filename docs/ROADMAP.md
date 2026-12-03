@@ -33,5 +33,6 @@ when its test gate is green in CI.
 | 0 | ✅ done |
 | 1 | ✅ done |
 | 1b Academy backend | ✅ done |
-| 2 | ⏳ next |
+| 2 Master core | ✅ done |
+| 3 Client app | ⏳ next |
 | 11 Academy apps | planned (after 8, shares the store/IAP plumbing) |

@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { KeyboardAvoidingView, Modal, Platform, Pressable, StyleSheet, View } from 'react-native';
+import { KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { shadow } from '@/constants/theme';
 import { useTheme } from '@/hooks/useTheme';
@@ -24,7 +24,7 @@ export function BottomSheet({ visible, onClose, title, children }: { visible: bo
                 {title}
               </Text>
             ) : null}
-            {children}
+            <ScrollView keyboardShouldPersistTaps="handled" bounces={false}>{children}</ScrollView>
           </View>
         </KeyboardAvoidingView>
       </View>

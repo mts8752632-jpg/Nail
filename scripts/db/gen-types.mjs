@@ -45,6 +45,19 @@ const fns = (await client.query(`
     and has_function_privilege('authenticated', p.oid, 'execute')
   order by p.proname`)).rows;
 
+// Foreign keys between public tables → supabase-js `Relationships`, so typed embeds (`clients(first_name)`) resolve.
+const fks = (await client.query(`
+  select con.conname as name, src.relname as table, dst.relname as ref,
+         array(select a.attname::text from unnest(con.conkey) with ordinality k(n, o) join pg_attribute a on a.attrelid = con.conrelid and a.attnum = k.n order by k.o) as cols,
+         array(select a.attname::text from unnest(con.confkey) with ordinality k(n, o) join pg_attribute a on a.attrelid = con.confrelid and a.attnum = k.n order by k.o) as ref_cols,
+         exists (select 1 from pg_index i where i.indrelid = con.conrelid and i.indisunique and (i.indkey::int2[])::int2[] @> con.conkey and cardinality(con.conkey) = i.indnatts) as one_to_one
+  from pg_constraint con
+  join pg_class src on src.oid = con.conrelid join pg_namespace sn on sn.oid = src.relnamespace and sn.nspname = 'public'
+  join pg_class dst on dst.oid = con.confrelid join pg_namespace dn on dn.oid = dst.relnamespace and dn.nspname = 'public'
+  where con.contype = 'f' order by src.relname, con.conname`)).rows;
+const relsOf = (table) => fks.filter((f) => f.table === table).map((f) =>
+  `          { foreignKeyName: '${f.name}'; columns: [${f.cols.map((c) => `'${c}'`).join(', ')}]; isOneToOne: ${f.one_to_one}; referencedRelation: '${f.ref}'; referencedColumns: [${f.ref_cols.map((c) => `'${c}'`).join(', ')}] },`).join('\n');
+
 function tsType(udt, category, elemUdt) {
   if (category === 'A') return `${tsType(elemUdt, null, null)}[]`;
   if (enumNames.has(udt)) return `Database['public']['Enums']['${udt}']`;
@@ -72,7 +85,7 @@ for (const [name, cols] of tables) {
   const row = cols.map((c) => `          ${c.column}: ${tsType(c.udt, c.category, c.elem_udt)}${c.nullable ? ' | null' : ''};`).join('\n');
   const ins = cols.filter((c) => !c.generated).map((c) => `          ${c.column}${c.nullable || c.has_default ? '?' : ''}: ${tsType(c.udt, c.category, c.elem_udt)}${c.nullable ? ' | null' : ''};`).join('\n');
   const upd = cols.filter((c) => !c.generated).map((c) => `          ${c.column}?: ${tsType(c.udt, c.category, c.elem_udt)}${c.nullable ? ' | null' : ''};`).join('\n');
-  s += `      ${name}: {\n        Row: {\n${row}\n        };\n        Insert: {\n${ins}\n        };\n        Update: {\n${upd}\n        };\n        Relationships: [];\n      };\n`;
+  s += `      ${name}: {\n        Row: {\n${row}\n        };\n        Insert: {\n${ins}\n        };\n        Update: {\n${upd}\n        };\n        Relationships: [${relsOf(name) ? `\n${relsOf(name)}\n        ` : ''}];\n      };\n`;
 }
 s += `    };\n    Views: { [_ in never]: never };\n    Functions: {\n`;
 const byName = new Map();

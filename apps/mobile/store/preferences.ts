@@ -12,11 +12,14 @@ type PreferencesState = {
   pendingRole: 'master' | 'client' | null;
   /** Invite code captured from a deep link before the client signed up. */
   pendingInviteCode: string | null;
+  /** Selected business for accounts with several businesses. */
+  activeBusinessId: string | null;
   setLocale: (l: AppLocale | null) => void;
   setColorScheme: (s: PreferencesState['colorScheme']) => void;
   setOnboardingSeen: () => void;
   setPendingRole: (r: PreferencesState['pendingRole']) => void;
   setPendingInviteCode: (c: string | null) => void;
+  setActiveBusinessId: (id: string | null) => void;
 };
 
 export const usePreferencesStore = create<PreferencesState>()(
@@ -27,11 +30,13 @@ export const usePreferencesStore = create<PreferencesState>()(
       onboardingSeen: false,
       pendingRole: null,
       pendingInviteCode: null,
+      activeBusinessId: null,
       setLocale: (locale) => set({ locale }),
       setColorScheme: (colorScheme) => set({ colorScheme }),
       setOnboardingSeen: () => set({ onboardingSeen: true }),
       setPendingRole: (pendingRole) => set({ pendingRole }),
       setPendingInviteCode: (pendingInviteCode) => set({ pendingInviteCode }),
+      setActiveBusinessId: (activeBusinessId) => set({ activeBusinessId }),
     }),
     { name: 'nailflow.preferences', storage: createJSONStorage(() => AsyncStorage) },
   ),

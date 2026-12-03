@@ -73,3 +73,49 @@ export const resetPasswordSchema = z
   .refine((v) => v.password === v.confirm, { path: ['confirm'], message: 'validation.passwords_match' });
 
 export const LEGAL_VERSIONS = { terms: '2026-12-01', privacy: '2026-12-01' } as const;
+
+/** 'DD.MM.YYYY' (or 'YYYY-MM-DD') → 'YYYY-MM-DD'; null for empty; error for impossible dates. */
+export function parseBirthDate(input: string, today = new Date()): string | null | 'invalid' {
+  const s = input.trim();
+  if (!s) return null;
+  const m = /^(\d{1,2})[./-](\d{1,2})[./-](\d{4})$/.exec(s) ?? null;
+  const iso = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s);
+  const [d, mo, y] = m ? [Number(m[1]), Number(m[2]), Number(m[3])] : iso ? [Number(iso[3]), Number(iso[2]), Number(iso[1])] : [0, 0, 0];
+  const dt = new Date(Date.UTC(y, mo - 1, d));
+  if (!y || dt.getUTCFullYear() !== y || dt.getUTCMonth() !== mo - 1 || dt.getUTCDate() !== d) return 'invalid';
+  if (y < 1900 || dt > today) return 'invalid';
+  return `${y}-${String(mo).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+}
+
+/** CRM client card (spec §8.2 «Контактная информация»). */
+export const clientFormSchema = (defaultCountry = 'PL') =>
+  z.object({
+    firstName: z.string().trim().min(1, { message: 'validation.required' }).max(80),
+    lastName: z.string().trim().max(80).optional().transform((v) => v || null),
+    phone: z.string().trim().optional().transform((v, ctx) => {
+      if (!v) return null;
+      const n = normalizePhone(v, defaultCountry);
+      if (!n) { ctx.addIssue({ code: 'custom', message: 'validation.phone' }); return z.NEVER; }
+      return n;
+    }),
+    email: z.string().trim().toLowerCase().optional().transform((v, ctx) => {
+      if (!v) return null;
+      if (!z.string().email().safeParse(v).success) { ctx.addIssue({ code: 'custom', message: 'validation.email' }); return z.NEVER; }
+      return v;
+    }),
+    instagram: z.string().trim().optional().transform((v, ctx) => {
+      const h = (v ?? '').replace(/^@/, '').replace(/^https?:\/\/(www\.)?instagram\.com\//, '').replace(/\/$/, '');
+      if (!h) return null;
+      if (!/^[A-Za-z0-9._]{1,30}$/.test(h)) { ctx.addIssue({ code: 'custom', message: 'validation.instagram' }); return z.NEVER; }
+      return h;
+    }),
+    locale: z.enum(LOCALES).nullable().optional().transform((v) => v ?? null),
+    birthDate: z.string().optional().transform((v, ctx) => {
+      const r = parseBirthDate(v ?? '');
+      if (r === 'invalid') { ctx.addIssue({ code: 'custom', message: 'validation.date' }); return z.NEVER; }
+      return r;
+    }),
+    importantNote: z.string().trim().max(500).optional().transform((v) => v || null),
+  });
+export type ClientFormInput = z.input<ReturnType<typeof clientFormSchema>>;
+export type ClientFormValues = z.output<ReturnType<typeof clientFormSchema>>;

@@ -73,7 +73,10 @@ export type Database = {
           currency?: string;
           created_at?: string;
         };
-        Relationships: [];
+        Relationships: [
+          { foreignKeyName: 'academy_commissions_creator_id_fkey'; columns: ['creator_id']; isOneToOne: false; referencedRelation: 'academy_creators'; referencedColumns: ['id'] },
+          { foreignKeyName: 'academy_commissions_sale_id_fkey'; columns: ['sale_id']; isOneToOne: false; referencedRelation: 'academy_sales'; referencedColumns: ['id'] },
+        ];
       };
       academy_course_assets: {
         Row: {
@@ -121,7 +124,9 @@ export type Database = {
           created_at?: string;
           updated_at?: string;
         };
-        Relationships: [];
+        Relationships: [
+          { foreignKeyName: 'academy_course_assets_course_id_fkey'; columns: ['course_id']; isOneToOne: false; referencedRelation: 'academy_courses'; referencedColumns: ['id'] },
+        ];
       };
       academy_course_materials: {
         Row: {
@@ -148,7 +153,10 @@ export type Database = {
           note?: string | null;
           sort_order?: number;
         };
-        Relationships: [];
+        Relationships: [
+          { foreignKeyName: 'academy_course_materials_course_id_fkey'; columns: ['course_id']; isOneToOne: false; referencedRelation: 'academy_courses'; referencedColumns: ['id'] },
+          { foreignKeyName: 'academy_course_materials_version_id_fkey'; columns: ['version_id']; isOneToOne: false; referencedRelation: 'academy_course_versions'; referencedColumns: ['id'] },
+        ];
       };
       academy_course_versions: {
         Row: {
@@ -202,7 +210,11 @@ export type Database = {
           published_at?: string | null;
           created_at?: string;
         };
-        Relationships: [];
+        Relationships: [
+          { foreignKeyName: 'academy_course_versions_course_id_fkey'; columns: ['course_id']; isOneToOne: false; referencedRelation: 'academy_courses'; referencedColumns: ['id'] },
+          { foreignKeyName: 'academy_versions_preview_fk'; columns: ['preview_asset_id']; isOneToOne: false; referencedRelation: 'academy_course_assets'; referencedColumns: ['id'] },
+          { foreignKeyName: 'academy_versions_video_fk'; columns: ['video_asset_id']; isOneToOne: false; referencedRelation: 'academy_course_assets'; referencedColumns: ['id'] },
+        ];
       };
       academy_courses: {
         Row: {
@@ -284,7 +296,13 @@ export type Database = {
           created_at?: string;
           updated_at?: string;
         };
-        Relationships: [];
+        Relationships: [
+          { foreignKeyName: 'academy_courses_category_id_fkey'; columns: ['category_id']; isOneToOne: false; referencedRelation: 'academy_categories'; referencedColumns: ['id'] },
+          { foreignKeyName: 'academy_courses_creator_id_fkey'; columns: ['creator_id']; isOneToOne: false; referencedRelation: 'academy_creators'; referencedColumns: ['id'] },
+          { foreignKeyName: 'academy_courses_draft_version_fk'; columns: ['draft_version_id']; isOneToOne: false; referencedRelation: 'academy_course_versions'; referencedColumns: ['id'] },
+          { foreignKeyName: 'academy_courses_price_tier_code_fkey'; columns: ['price_tier_code']; isOneToOne: false; referencedRelation: 'academy_price_tiers'; referencedColumns: ['code'] },
+          { foreignKeyName: 'academy_courses_published_version_fk'; columns: ['published_version_id']; isOneToOne: false; referencedRelation: 'academy_course_versions'; referencedColumns: ['id'] },
+        ];
       };
       academy_creator_balances: {
         Row: {
@@ -314,7 +332,9 @@ export type Database = {
           paid_out_minor?: number;
           updated_at?: string;
         };
-        Relationships: [];
+        Relationships: [
+          { foreignKeyName: 'academy_creator_balances_creator_id_fkey'; columns: ['creator_id']; isOneToOne: false; referencedRelation: 'academy_creators'; referencedColumns: ['id'] },
+        ];
       };
       academy_creators: {
         Row: {
@@ -398,7 +418,10 @@ export type Database = {
           revoked_at?: string | null;
           revoke_reason?: string | null;
         };
-        Relationships: [];
+        Relationships: [
+          { foreignKeyName: 'academy_entitlements_course_id_fkey'; columns: ['course_id']; isOneToOne: false; referencedRelation: 'academy_courses'; referencedColumns: ['id'] },
+          { foreignKeyName: 'academy_entitlements_purchase_id_fkey'; columns: ['purchase_id']; isOneToOne: false; referencedRelation: 'academy_purchases'; referencedColumns: ['id'] },
+        ];
       };
       academy_moderation: {
         Row: {
@@ -431,7 +454,11 @@ export type Database = {
           reason?: string | null;
           created_at?: string;
         };
-        Relationships: [];
+        Relationships: [
+          { foreignKeyName: 'academy_moderation_course_id_fkey'; columns: ['course_id']; isOneToOne: false; referencedRelation: 'academy_courses'; referencedColumns: ['id'] },
+          { foreignKeyName: 'academy_moderation_creator_id_fkey'; columns: ['creator_id']; isOneToOne: false; referencedRelation: 'academy_creators'; referencedColumns: ['id'] },
+          { foreignKeyName: 'academy_moderation_version_id_fkey'; columns: ['version_id']; isOneToOne: false; referencedRelation: 'academy_course_versions'; referencedColumns: ['id'] },
+        ];
       };
       academy_payout_accounts: {
         Row: {
@@ -491,7 +518,9 @@ export type Database = {
           created_at?: string;
           updated_at?: string;
         };
-        Relationships: [];
+        Relationships: [
+          { foreignKeyName: 'academy_payout_accounts_creator_id_fkey'; columns: ['creator_id']; isOneToOne: true; referencedRelation: 'academy_creators'; referencedColumns: ['id'] },
+        ];
       };
       academy_payouts: {
         Row: {
@@ -533,7 +562,10 @@ export type Database = {
           paid_at?: string | null;
           updated_at?: string;
         };
-        Relationships: [];
+        Relationships: [
+          { foreignKeyName: 'academy_payouts_creator_id_fkey'; columns: ['creator_id']; isOneToOne: false; referencedRelation: 'academy_creators'; referencedColumns: ['id'] },
+          { foreignKeyName: 'academy_payouts_payout_account_id_fkey'; columns: ['payout_account_id']; isOneToOne: false; referencedRelation: 'academy_payout_accounts'; referencedColumns: ['id'] },
+        ];
       };
       academy_price_tiers: {
         Row: {
@@ -596,7 +628,9 @@ export type Database = {
           expires_at?: string;
           created_at?: string;
         };
-        Relationships: [];
+        Relationships: [
+          { foreignKeyName: 'academy_purchase_intents_course_id_fkey'; columns: ['course_id']; isOneToOne: false; referencedRelation: 'academy_courses'; referencedColumns: ['id'] },
+        ];
       };
       academy_purchases: {
         Row: {
@@ -653,7 +687,11 @@ export type Database = {
           verified_at?: string;
           created_at?: string;
         };
-        Relationships: [];
+        Relationships: [
+          { foreignKeyName: 'academy_purchases_course_id_fkey'; columns: ['course_id']; isOneToOne: false; referencedRelation: 'academy_courses'; referencedColumns: ['id'] },
+          { foreignKeyName: 'academy_purchases_intent_id_fkey'; columns: ['intent_id']; isOneToOne: true; referencedRelation: 'academy_purchase_intents'; referencedColumns: ['id'] },
+          { foreignKeyName: 'academy_purchases_version_id_fkey'; columns: ['version_id']; isOneToOne: false; referencedRelation: 'academy_course_versions'; referencedColumns: ['id'] },
+        ];
       };
       academy_refunds: {
         Row: {
@@ -689,7 +727,10 @@ export type Database = {
           refunded_at?: string;
           created_at?: string;
         };
-        Relationships: [];
+        Relationships: [
+          { foreignKeyName: 'academy_refunds_purchase_id_fkey'; columns: ['purchase_id']; isOneToOne: true; referencedRelation: 'academy_purchases'; referencedColumns: ['id'] },
+          { foreignKeyName: 'academy_refunds_sale_id_fkey'; columns: ['sale_id']; isOneToOne: false; referencedRelation: 'academy_sales'; referencedColumns: ['id'] },
+        ];
       };
       academy_reports: {
         Row: {
@@ -773,7 +814,9 @@ export type Database = {
           created_at?: string;
           updated_at?: string;
         };
-        Relationships: [];
+        Relationships: [
+          { foreignKeyName: 'academy_reviews_course_id_fkey'; columns: ['course_id']; isOneToOne: false; referencedRelation: 'academy_courses'; referencedColumns: ['id'] },
+        ];
       };
       academy_sales: {
         Row: {
@@ -827,7 +870,11 @@ export type Database = {
           sold_at?: string;
           created_at?: string;
         };
-        Relationships: [];
+        Relationships: [
+          { foreignKeyName: 'academy_sales_course_id_fkey'; columns: ['course_id']; isOneToOne: false; referencedRelation: 'academy_courses'; referencedColumns: ['id'] },
+          { foreignKeyName: 'academy_sales_creator_id_fkey'; columns: ['creator_id']; isOneToOne: false; referencedRelation: 'academy_creators'; referencedColumns: ['id'] },
+          { foreignKeyName: 'academy_sales_purchase_id_fkey'; columns: ['purchase_id']; isOneToOne: true; referencedRelation: 'academy_purchases'; referencedColumns: ['id'] },
+        ];
       };
       academy_watch_progress: {
         Row: {
@@ -860,7 +907,10 @@ export type Database = {
           watch_count?: number;
           last_watched_at?: string;
         };
-        Relationships: [];
+        Relationships: [
+          { foreignKeyName: 'academy_watch_progress_course_id_fkey'; columns: ['course_id']; isOneToOne: false; referencedRelation: 'academy_courses'; referencedColumns: ['id'] },
+          { foreignKeyName: 'academy_watch_progress_version_id_fkey'; columns: ['version_id']; isOneToOne: false; referencedRelation: 'academy_course_versions'; referencedColumns: ['id'] },
+        ];
       };
       admin_access_grants: {
         Row: {
@@ -896,7 +946,9 @@ export type Database = {
           revoked_at?: string | null;
           created_at?: string;
         };
-        Relationships: [];
+        Relationships: [
+          { foreignKeyName: 'admin_access_grants_business_id_fkey'; columns: ['business_id']; isOneToOne: false; referencedRelation: 'businesses'; referencedColumns: ['id'] },
+        ];
       };
       app_versions: {
         Row: {
@@ -953,7 +1005,11 @@ export type Database = {
           duration_minutes?: number;
           sort_order?: number;
         };
-        Relationships: [];
+        Relationships: [
+          { foreignKeyName: 'appointment_services_appointment_id_fkey'; columns: ['appointment_id']; isOneToOne: false; referencedRelation: 'appointments'; referencedColumns: ['id'] },
+          { foreignKeyName: 'appointment_services_business_id_fkey'; columns: ['business_id']; isOneToOne: false; referencedRelation: 'businesses'; referencedColumns: ['id'] },
+          { foreignKeyName: 'appointment_services_service_id_fkey'; columns: ['service_id']; isOneToOne: false; referencedRelation: 'services'; referencedColumns: ['id'] },
+        ];
       };
       appointment_status_history: {
         Row: {
@@ -989,7 +1045,10 @@ export type Database = {
           reason?: string | null;
           created_at?: string;
         };
-        Relationships: [];
+        Relationships: [
+          { foreignKeyName: 'appointment_status_history_appointment_id_fkey'; columns: ['appointment_id']; isOneToOne: false; referencedRelation: 'appointments'; referencedColumns: ['id'] },
+          { foreignKeyName: 'appointment_status_history_business_id_fkey'; columns: ['business_id']; isOneToOne: false; referencedRelation: 'businesses'; referencedColumns: ['id'] },
+        ];
       };
       appointments: {
         Row: {
@@ -1082,7 +1141,12 @@ export type Database = {
           created_at?: string;
           updated_at?: string;
         };
-        Relationships: [];
+        Relationships: [
+          { foreignKeyName: 'appointments_business_id_fkey'; columns: ['business_id']; isOneToOne: false; referencedRelation: 'businesses'; referencedColumns: ['id'] },
+          { foreignKeyName: 'appointments_client_id_fkey'; columns: ['client_id']; isOneToOne: false; referencedRelation: 'clients'; referencedColumns: ['id'] },
+          { foreignKeyName: 'appointments_rescheduled_from_id_fkey'; columns: ['rescheduled_from_id']; isOneToOne: false; referencedRelation: 'appointments'; referencedColumns: ['id'] },
+          { foreignKeyName: 'appointments_staff_member_id_fkey'; columns: ['staff_member_id']; isOneToOne: false; referencedRelation: 'business_members'; referencedColumns: ['id'] },
+        ];
       };
       audit_logs: {
         Row: {
@@ -1124,7 +1188,9 @@ export type Database = {
           reason?: string | null;
           created_at?: string;
         };
-        Relationships: [];
+        Relationships: [
+          { foreignKeyName: 'audit_logs_business_id_fkey'; columns: ['business_id']; isOneToOne: false; referencedRelation: 'businesses'; referencedColumns: ['id'] },
+        ];
       };
       availability: {
         Row: {
@@ -1163,7 +1229,10 @@ export type Database = {
           created_at?: string;
           updated_at?: string;
         };
-        Relationships: [];
+        Relationships: [
+          { foreignKeyName: 'availability_business_id_fkey'; columns: ['business_id']; isOneToOne: false; referencedRelation: 'businesses'; referencedColumns: ['id'] },
+          { foreignKeyName: 'availability_staff_member_id_fkey'; columns: ['staff_member_id']; isOneToOne: false; referencedRelation: 'business_members'; referencedColumns: ['id'] },
+        ];
       };
       blocked_time: {
         Row: {
@@ -1202,7 +1271,10 @@ export type Database = {
           created_at?: string;
           updated_at?: string;
         };
-        Relationships: [];
+        Relationships: [
+          { foreignKeyName: 'blocked_time_business_id_fkey'; columns: ['business_id']; isOneToOne: false; referencedRelation: 'businesses'; referencedColumns: ['id'] },
+          { foreignKeyName: 'blocked_time_staff_member_id_fkey'; columns: ['staff_member_id']; isOneToOne: false; referencedRelation: 'business_members'; referencedColumns: ['id'] },
+        ];
       };
       business_members: {
         Row: {
@@ -1253,7 +1325,9 @@ export type Database = {
           created_at?: string;
           updated_at?: string;
         };
-        Relationships: [];
+        Relationships: [
+          { foreignKeyName: 'business_members_business_id_fkey'; columns: ['business_id']; isOneToOne: true; referencedRelation: 'businesses'; referencedColumns: ['id'] },
+        ];
       };
       business_settings: {
         Row: {
@@ -1337,7 +1411,9 @@ export type Database = {
           created_at?: string;
           updated_at?: string;
         };
-        Relationships: [];
+        Relationships: [
+          { foreignKeyName: 'business_settings_business_id_fkey'; columns: ['business_id']; isOneToOne: true; referencedRelation: 'businesses'; referencedColumns: ['id'] },
+        ];
       };
       businesses: {
         Row: {
@@ -1454,7 +1530,12 @@ export type Database = {
           notification_log_id?: string | null;
           created_at?: string;
         };
-        Relationships: [];
+        Relationships: [
+          { foreignKeyName: 'campaign_recipients_business_id_fkey'; columns: ['business_id']; isOneToOne: false; referencedRelation: 'businesses'; referencedColumns: ['id'] },
+          { foreignKeyName: 'campaign_recipients_campaign_id_fkey'; columns: ['campaign_id']; isOneToOne: false; referencedRelation: 'marketing_campaigns'; referencedColumns: ['id'] },
+          { foreignKeyName: 'campaign_recipients_client_id_fkey'; columns: ['client_id']; isOneToOne: false; referencedRelation: 'clients'; referencedColumns: ['id'] },
+          { foreignKeyName: 'campaign_recipients_notification_log_id_fkey'; columns: ['notification_log_id']; isOneToOne: false; referencedRelation: 'notification_logs'; referencedColumns: ['id'] },
+        ];
       };
       client_business_links: {
         Row: {
@@ -1487,7 +1568,10 @@ export type Database = {
           created_at?: string;
           updated_at?: string;
         };
-        Relationships: [];
+        Relationships: [
+          { foreignKeyName: 'client_business_links_business_id_fkey'; columns: ['business_id']; isOneToOne: false; referencedRelation: 'businesses'; referencedColumns: ['id'] },
+          { foreignKeyName: 'client_business_links_client_id_fkey'; columns: ['client_id']; isOneToOne: true; referencedRelation: 'clients'; referencedColumns: ['id'] },
+        ];
       };
       client_health_notes: {
         Row: {
@@ -1520,7 +1604,10 @@ export type Database = {
           created_at?: string;
           updated_at?: string;
         };
-        Relationships: [];
+        Relationships: [
+          { foreignKeyName: 'client_health_notes_business_id_fkey'; columns: ['business_id']; isOneToOne: false; referencedRelation: 'businesses'; referencedColumns: ['id'] },
+          { foreignKeyName: 'client_health_notes_client_id_fkey'; columns: ['client_id']; isOneToOne: false; referencedRelation: 'clients'; referencedColumns: ['id'] },
+        ];
       };
       client_notes: {
         Row: {
@@ -1559,7 +1646,10 @@ export type Database = {
           created_at?: string;
           updated_at?: string;
         };
-        Relationships: [];
+        Relationships: [
+          { foreignKeyName: 'client_notes_business_id_fkey'; columns: ['business_id']; isOneToOne: false; referencedRelation: 'businesses'; referencedColumns: ['id'] },
+          { foreignKeyName: 'client_notes_client_id_fkey'; columns: ['client_id']; isOneToOne: false; referencedRelation: 'clients'; referencedColumns: ['id'] },
+        ];
       };
       client_preferences: {
         Row: {
@@ -1616,7 +1706,10 @@ export type Database = {
           created_at?: string;
           updated_at?: string;
         };
-        Relationships: [];
+        Relationships: [
+          { foreignKeyName: 'client_preferences_business_id_fkey'; columns: ['business_id']; isOneToOne: false; referencedRelation: 'businesses'; referencedColumns: ['id'] },
+          { foreignKeyName: 'client_preferences_client_id_fkey'; columns: ['client_id']; isOneToOne: true; referencedRelation: 'clients'; referencedColumns: ['id'] },
+        ];
       };
       client_visits: {
         Row: {
@@ -1667,7 +1760,13 @@ export type Database = {
           created_at?: string;
           updated_at?: string;
         };
-        Relationships: [];
+        Relationships: [
+          { foreignKeyName: 'client_visits_appointment_id_fkey'; columns: ['appointment_id']; isOneToOne: true; referencedRelation: 'appointments'; referencedColumns: ['id'] },
+          { foreignKeyName: 'client_visits_business_id_fkey'; columns: ['business_id']; isOneToOne: false; referencedRelation: 'businesses'; referencedColumns: ['id'] },
+          { foreignKeyName: 'client_visits_client_id_fkey'; columns: ['client_id']; isOneToOne: false; referencedRelation: 'clients'; referencedColumns: ['id'] },
+          { foreignKeyName: 'client_visits_next_appointment_id_fkey'; columns: ['next_appointment_id']; isOneToOne: false; referencedRelation: 'appointments'; referencedColumns: ['id'] },
+          { foreignKeyName: 'client_visits_staff_member_id_fkey'; columns: ['staff_member_id']; isOneToOne: false; referencedRelation: 'business_members'; referencedColumns: ['id'] },
+        ];
       };
       clients: {
         Row: {
@@ -1724,7 +1823,10 @@ export type Database = {
           created_at?: string;
           updated_at?: string;
         };
-        Relationships: [];
+        Relationships: [
+          { foreignKeyName: 'clients_business_id_fkey'; columns: ['business_id']; isOneToOne: false; referencedRelation: 'businesses'; referencedColumns: ['id'] },
+          { foreignKeyName: 'clients_preferred_staff_member_id_fkey'; columns: ['preferred_staff_member_id']; isOneToOne: false; referencedRelation: 'business_members'; referencedColumns: ['id'] },
+        ];
       };
       consent_records: {
         Row: {
@@ -1766,7 +1868,10 @@ export type Database = {
           recorded_by?: string | null;
           created_at?: string;
         };
-        Relationships: [];
+        Relationships: [
+          { foreignKeyName: 'consent_records_business_id_fkey'; columns: ['business_id']; isOneToOne: false; referencedRelation: 'businesses'; referencedColumns: ['id'] },
+          { foreignKeyName: 'consent_records_client_id_fkey'; columns: ['client_id']; isOneToOne: false; referencedRelation: 'clients'; referencedColumns: ['id'] },
+        ];
       };
       expenses: {
         Row: {
@@ -1835,7 +1940,11 @@ export type Database = {
           created_at?: string;
           updated_at?: string;
         };
-        Relationships: [];
+        Relationships: [
+          { foreignKeyName: 'expenses_business_id_fkey'; columns: ['business_id']; isOneToOne: false; referencedRelation: 'businesses'; referencedColumns: ['id'] },
+          { foreignKeyName: 'expenses_receipt_id_fkey'; columns: ['receipt_id']; isOneToOne: false; referencedRelation: 'receipts'; referencedColumns: ['id'] },
+          { foreignKeyName: 'expenses_recurring_expense_id_fkey'; columns: ['recurring_expense_id']; isOneToOne: false; referencedRelation: 'recurring_expenses'; referencedColumns: ['id'] },
+        ];
       };
       financial_transactions: {
         Row: {
@@ -1904,7 +2013,12 @@ export type Database = {
           created_at?: string;
           updated_at?: string;
         };
-        Relationships: [];
+        Relationships: [
+          { foreignKeyName: 'financial_transactions_appointment_id_fkey'; columns: ['appointment_id']; isOneToOne: false; referencedRelation: 'appointments'; referencedColumns: ['id'] },
+          { foreignKeyName: 'financial_transactions_business_id_fkey'; columns: ['business_id']; isOneToOne: false; referencedRelation: 'businesses'; referencedColumns: ['id'] },
+          { foreignKeyName: 'financial_transactions_client_id_fkey'; columns: ['client_id']; isOneToOne: false; referencedRelation: 'clients'; referencedColumns: ['id'] },
+          { foreignKeyName: 'financial_transactions_staff_member_id_fkey'; columns: ['staff_member_id']; isOneToOne: false; referencedRelation: 'business_members'; referencedColumns: ['id'] },
+        ];
       };
       gdpr_requests: {
         Row: {
@@ -1979,7 +2093,9 @@ export type Database = {
           read_at?: string | null;
           created_at?: string;
         };
-        Relationships: [];
+        Relationships: [
+          { foreignKeyName: 'in_app_notifications_business_id_fkey'; columns: ['business_id']; isOneToOne: false; referencedRelation: 'businesses'; referencedColumns: ['id'] },
+        ];
       };
       integration_errors: {
         Row: {
@@ -2009,7 +2125,9 @@ export type Database = {
           context?: Json;
           created_at?: string;
         };
-        Relationships: [];
+        Relationships: [
+          { foreignKeyName: 'integration_errors_business_id_fkey'; columns: ['business_id']; isOneToOne: false; referencedRelation: 'businesses'; referencedColumns: ['id'] },
+        ];
       };
       loyalty_programs: {
         Row: {
@@ -2066,7 +2184,9 @@ export type Database = {
           created_at?: string;
           updated_at?: string;
         };
-        Relationships: [];
+        Relationships: [
+          { foreignKeyName: 'loyalty_programs_business_id_fkey'; columns: ['business_id']; isOneToOne: false; referencedRelation: 'businesses'; referencedColumns: ['id'] },
+        ];
       };
       loyalty_transactions: {
         Row: {
@@ -2111,7 +2231,12 @@ export type Database = {
           created_by?: string | null;
           created_at?: string;
         };
-        Relationships: [];
+        Relationships: [
+          { foreignKeyName: 'loyalty_transactions_appointment_id_fkey'; columns: ['appointment_id']; isOneToOne: false; referencedRelation: 'appointments'; referencedColumns: ['id'] },
+          { foreignKeyName: 'loyalty_transactions_business_id_fkey'; columns: ['business_id']; isOneToOne: false; referencedRelation: 'businesses'; referencedColumns: ['id'] },
+          { foreignKeyName: 'loyalty_transactions_client_id_fkey'; columns: ['client_id']; isOneToOne: false; referencedRelation: 'clients'; referencedColumns: ['id'] },
+          { foreignKeyName: 'loyalty_transactions_program_id_fkey'; columns: ['program_id']; isOneToOne: false; referencedRelation: 'loyalty_programs'; referencedColumns: ['id'] },
+        ];
       };
       marketing_campaigns: {
         Row: {
@@ -2180,7 +2305,9 @@ export type Database = {
           created_at?: string;
           updated_at?: string;
         };
-        Relationships: [];
+        Relationships: [
+          { foreignKeyName: 'marketing_campaigns_business_id_fkey'; columns: ['business_id']; isOneToOne: false; referencedRelation: 'businesses'; referencedColumns: ['id'] },
+        ];
       };
       message_templates: {
         Row: {
@@ -2216,7 +2343,9 @@ export type Database = {
           created_at?: string;
           updated_at?: string;
         };
-        Relationships: [];
+        Relationships: [
+          { foreignKeyName: 'message_templates_business_id_fkey'; columns: ['business_id']; isOneToOne: false; referencedRelation: 'businesses'; referencedColumns: ['id'] },
+        ];
       };
       notification_logs: {
         Row: {
@@ -2306,7 +2435,11 @@ export type Database = {
           created_at?: string;
           updated_at?: string;
         };
-        Relationships: [];
+        Relationships: [
+          { foreignKeyName: 'notification_logs_appointment_id_fkey'; columns: ['appointment_id']; isOneToOne: false; referencedRelation: 'appointments'; referencedColumns: ['id'] },
+          { foreignKeyName: 'notification_logs_business_id_fkey'; columns: ['business_id']; isOneToOne: false; referencedRelation: 'businesses'; referencedColumns: ['id'] },
+          { foreignKeyName: 'notification_logs_client_id_fkey'; columns: ['client_id']; isOneToOne: false; referencedRelation: 'clients'; referencedColumns: ['id'] },
+        ];
       };
       notification_preferences: {
         Row: {
@@ -2477,7 +2610,10 @@ export type Database = {
           updated_at?: string;
           expense_id?: string | null;
         };
-        Relationships: [];
+        Relationships: [
+          { foreignKeyName: 'receipts_business_id_fkey'; columns: ['business_id']; isOneToOne: false; referencedRelation: 'businesses'; referencedColumns: ['id'] },
+          { foreignKeyName: 'receipts_expense_id_fkey'; columns: ['expense_id']; isOneToOne: false; referencedRelation: 'expenses'; referencedColumns: ['id'] },
+        ];
       };
       recurring_expenses: {
         Row: {
@@ -2537,7 +2673,9 @@ export type Database = {
           created_at?: string;
           updated_at?: string;
         };
-        Relationships: [];
+        Relationships: [
+          { foreignKeyName: 'recurring_expenses_business_id_fkey'; columns: ['business_id']; isOneToOne: false; referencedRelation: 'businesses'; referencedColumns: ['id'] },
+        ];
       };
       referral_codes: {
         Row: {
@@ -2564,7 +2702,10 @@ export type Database = {
           is_active?: boolean;
           created_at?: string;
         };
-        Relationships: [];
+        Relationships: [
+          { foreignKeyName: 'referral_codes_business_id_fkey'; columns: ['business_id']; isOneToOne: false; referencedRelation: 'businesses'; referencedColumns: ['id'] },
+          { foreignKeyName: 'referral_codes_client_id_fkey'; columns: ['client_id']; isOneToOne: false; referencedRelation: 'clients'; referencedColumns: ['id'] },
+        ];
       };
       referrals: {
         Row: {
@@ -2606,7 +2747,12 @@ export type Database = {
           created_at?: string;
           updated_at?: string;
         };
-        Relationships: [];
+        Relationships: [
+          { foreignKeyName: 'referrals_business_id_fkey'; columns: ['business_id']; isOneToOne: false; referencedRelation: 'businesses'; referencedColumns: ['id'] },
+          { foreignKeyName: 'referrals_referral_code_id_fkey'; columns: ['referral_code_id']; isOneToOne: false; referencedRelation: 'referral_codes'; referencedColumns: ['id'] },
+          { foreignKeyName: 'referrals_referred_client_id_fkey'; columns: ['referred_client_id']; isOneToOne: false; referencedRelation: 'clients'; referencedColumns: ['id'] },
+          { foreignKeyName: 'referrals_referrer_client_id_fkey'; columns: ['referrer_client_id']; isOneToOne: false; referencedRelation: 'clients'; referencedColumns: ['id'] },
+        ];
       };
       service_staff: {
         Row: {
@@ -2624,7 +2770,11 @@ export type Database = {
           staff_member_id?: string;
           business_id?: string;
         };
-        Relationships: [];
+        Relationships: [
+          { foreignKeyName: 'service_staff_business_id_fkey'; columns: ['business_id']; isOneToOne: false; referencedRelation: 'businesses'; referencedColumns: ['id'] },
+          { foreignKeyName: 'service_staff_service_id_fkey'; columns: ['service_id']; isOneToOne: false; referencedRelation: 'services'; referencedColumns: ['id'] },
+          { foreignKeyName: 'service_staff_staff_member_id_fkey'; columns: ['staff_member_id']; isOneToOne: false; referencedRelation: 'business_members'; referencedColumns: ['id'] },
+        ];
       };
       services: {
         Row: {
@@ -2681,7 +2831,9 @@ export type Database = {
           created_at?: string;
           updated_at?: string;
         };
-        Relationships: [];
+        Relationships: [
+          { foreignKeyName: 'services_business_id_fkey'; columns: ['business_id']; isOneToOne: false; referencedRelation: 'businesses'; referencedColumns: ['id'] },
+        ];
       };
       subscription_events: {
         Row: {
@@ -2720,7 +2872,9 @@ export type Database = {
           error?: string | null;
           created_at?: string;
         };
-        Relationships: [];
+        Relationships: [
+          { foreignKeyName: 'subscription_events_business_id_fkey'; columns: ['business_id']; isOneToOne: false; referencedRelation: 'businesses'; referencedColumns: ['id'] },
+        ];
       };
       subscription_plans: {
         Row: {
@@ -2837,7 +2991,10 @@ export type Database = {
           created_at?: string;
           updated_at?: string;
         };
-        Relationships: [];
+        Relationships: [
+          { foreignKeyName: 'subscriptions_business_id_fkey'; columns: ['business_id']; isOneToOne: true; referencedRelation: 'businesses'; referencedColumns: ['id'] },
+          { foreignKeyName: 'subscriptions_plan_code_fkey'; columns: ['plan_code']; isOneToOne: false; referencedRelation: 'subscription_plans'; referencedColumns: ['code'] },
+        ];
       };
       support_tickets: {
         Row: {
@@ -2876,7 +3033,9 @@ export type Database = {
           created_at?: string;
           updated_at?: string;
         };
-        Relationships: [];
+        Relationships: [
+          { foreignKeyName: 'support_tickets_business_id_fkey'; columns: ['business_id']; isOneToOne: false; referencedRelation: 'businesses'; referencedColumns: ['id'] },
+        ];
       };
       telegram_connections: {
         Row: {
@@ -2921,7 +3080,10 @@ export type Database = {
           created_at?: string;
           updated_at?: string;
         };
-        Relationships: [];
+        Relationships: [
+          { foreignKeyName: 'telegram_connections_business_id_fkey'; columns: ['business_id']; isOneToOne: false; referencedRelation: 'businesses'; referencedColumns: ['id'] },
+          { foreignKeyName: 'telegram_connections_client_id_fkey'; columns: ['client_id']; isOneToOne: false; referencedRelation: 'clients'; referencedColumns: ['id'] },
+        ];
       };
       translations: {
         Row: {
@@ -3026,7 +3188,11 @@ export type Database = {
           created_by?: string | null;
           created_at?: string;
         };
-        Relationships: [];
+        Relationships: [
+          { foreignKeyName: 'visit_photos_business_id_fkey'; columns: ['business_id']; isOneToOne: false; referencedRelation: 'businesses'; referencedColumns: ['id'] },
+          { foreignKeyName: 'visit_photos_client_id_fkey'; columns: ['client_id']; isOneToOne: false; referencedRelation: 'clients'; referencedColumns: ['id'] },
+          { foreignKeyName: 'visit_photos_visit_id_fkey'; columns: ['visit_id']; isOneToOne: false; referencedRelation: 'client_visits'; referencedColumns: ['id'] },
+        ];
       };
       waiting_list: {
         Row: {
@@ -3083,7 +3249,13 @@ export type Database = {
           created_at?: string;
           updated_at?: string;
         };
-        Relationships: [];
+        Relationships: [
+          { foreignKeyName: 'waiting_list_booked_appointment_id_fkey'; columns: ['booked_appointment_id']; isOneToOne: false; referencedRelation: 'appointments'; referencedColumns: ['id'] },
+          { foreignKeyName: 'waiting_list_business_id_fkey'; columns: ['business_id']; isOneToOne: false; referencedRelation: 'businesses'; referencedColumns: ['id'] },
+          { foreignKeyName: 'waiting_list_client_id_fkey'; columns: ['client_id']; isOneToOne: false; referencedRelation: 'clients'; referencedColumns: ['id'] },
+          { foreignKeyName: 'waiting_list_service_id_fkey'; columns: ['service_id']; isOneToOne: false; referencedRelation: 'services'; referencedColumns: ['id'] },
+          { foreignKeyName: 'waiting_list_staff_member_id_fkey'; columns: ['staff_member_id']; isOneToOne: false; referencedRelation: 'business_members'; referencedColumns: ['id'] },
+        ];
       };
       working_hours: {
         Row: {
@@ -3116,7 +3288,10 @@ export type Database = {
           created_at?: string;
           updated_at?: string;
         };
-        Relationships: [];
+        Relationships: [
+          { foreignKeyName: 'working_hours_business_id_fkey'; columns: ['business_id']; isOneToOne: false; referencedRelation: 'businesses'; referencedColumns: ['id'] },
+          { foreignKeyName: 'working_hours_staff_member_id_fkey'; columns: ['staff_member_id']; isOneToOne: false; referencedRelation: 'business_members'; referencedColumns: ['id'] },
+        ];
       };
     };
     Views: { [_ in never]: never };
@@ -3157,9 +3332,49 @@ export type Database = {
         Args: { p_course_id: string; p_change_summary?: string };
         Returns: Database['public']['Tables']['academy_course_versions']['Row'];
       };
+      change_appointment_status: {
+        Args: { p_appointment_id: string; p_status: Database['public']['Enums']['appointment_status']; p_reason?: string };
+        Returns: Database['public']['Tables']['appointments']['Row'];
+      };
+      complete_visit: {
+        Args: { p_appointment_id: string; p_price_minor?: number; p_payment_method?: Database['public']['Enums']['payment_method']; p_tip_minor?: number; p_master_note?: string };
+        Returns: Database['public']['Tables']['client_visits']['Row'];
+      };
+      create_appointment: {
+        Args: { p_business_id: string; p_client_id: string; p_starts_at: string; p_service_ids?: string[]; p_staff_member_id?: string; p_duration_minutes?: number; p_price_minor?: number; p_note?: string; p_allow_overlap?: boolean; p_client_request_id?: string };
+        Returns: Database['public']['Tables']['appointments']['Row'];
+      };
+      create_appointment_series: {
+        Args: { p_business_id: string; p_client_id: string; p_first_starts_at: string; p_every_weeks: number; p_count: number; p_service_ids?: string[]; p_staff_member_id?: string; p_duration_minutes?: number; p_price_minor?: number; p_note?: string };
+        Returns: Json;
+      };
       create_business: {
         Args: { p_name: string; p_type?: Database['public']['Enums']['business_type']; p_country?: string; p_city?: string; p_currency?: string; p_timezone?: string; p_locale?: Database['public']['Enums']['app_locale']; p_display_name?: string; p_phone?: string };
         Returns: Database['public']['Tables']['businesses']['Row'];
+      };
+      get_appointment: {
+        Args: { p_appointment_id: string };
+        Returns: Json;
+      };
+      get_appointment_defaults: {
+        Args: { p_client_id: string };
+        Returns: Json;
+      };
+      get_available_slots: {
+        Args: { p_business_id: string; p_staff_member_id: string; p_date_from: string; p_date_to: string; p_duration_minutes: number; p_exclude_appointment_id?: string };
+        Returns: Json;
+      };
+      get_calendar: {
+        Args: { p_business_id: string; p_from: string; p_to: string; p_staff_member_id?: string };
+        Returns: Json;
+      };
+      get_client_card: {
+        Args: { p_client_id: string };
+        Returns: Json;
+      };
+      get_dashboard: {
+        Args: { p_business_id: string };
+        Returns: Json;
       };
       get_my_context: {
         Args: Record<PropertyKey, never>;
@@ -3169,9 +3384,25 @@ export type Database = {
         Args: { p_type: Database['public']['Enums']['consent_type']; p_granted: boolean; p_business_id?: string; p_document_version?: string };
         Returns: Database['public']['Tables']['consent_records']['Row'];
       };
+      search_clients: {
+        Args: { p_business_id: string; p_query?: string; p_segment?: string; p_sort?: string; p_limit?: number; p_offset?: number };
+        Returns: Json;
+      };
       set_active_role: {
         Args: { p_role: Database['public']['Enums']['user_role_kind'] };
         Returns: Database['public']['Tables']['profiles']['Row'];
+      };
+      set_day_exception: {
+        Args: { p_staff_member_id: string; p_date: string; p_closed: boolean; p_intervals?: Json; p_note?: string };
+        Returns: Database['public']['Tables']['availability']['Row'][];
+      };
+      set_working_hours: {
+        Args: { p_staff_member_id: string; p_hours: Json };
+        Returns: Database['public']['Tables']['working_hours']['Row'][];
+      };
+      update_appointment: {
+        Args: { p_appointment_id: string; p_starts_at?: string; p_staff_member_id?: string; p_service_ids?: string[]; p_duration_minutes?: number; p_price_minor?: number; p_note?: string; p_allow_overlap?: boolean };
+        Returns: Database['public']['Tables']['appointments']['Row'];
       };
     };
     Enums: {

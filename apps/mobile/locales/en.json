@@ -156,7 +156,11 @@
     "NF_ACADEMY_PAYOUT_NOT_VERIFIED": "Complete payout verification first.",
     "NF_ACADEMY_PAYOUT_TOO_SMALL": "The amount is below the minimum payout.",
     "NF_ACADEMY_INSUFFICIENT_BALANCE": "Not enough balance for this payout.",
-    "NF_BILLING_DISABLED": "Payments are switched off in testing mode — everything is free for now."
+    "NF_BILLING_DISABLED": "Payments are switched off in testing mode — everything is free for now.",
+    "NF_SHOP_PRO_ONLY": "The shop is available to professional accounts (with a business).",
+    "NF_SHOP_SUPPLIER_LIMIT": "You have reached the maximum number of stores for one account.",
+    "NF_SHOP_INCOMPLETE": "Some required information is missing.",
+    "NF_SHOP_SUPPLIER_NOT_APPROVED": "The store must be approved first."
   },
   "home": {
     "goodMorning": "Good morning, {{name}}",

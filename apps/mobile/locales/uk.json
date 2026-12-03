@@ -156,7 +156,11 @@
     "NF_ACADEMY_PAYOUT_NOT_VERIFIED": "Спершу пройдіть верифікацію для виплат.",
     "NF_ACADEMY_PAYOUT_TOO_SMALL": "Сума менша за мінімальну виплату.",
     "NF_ACADEMY_INSUFFICIENT_BALANCE": "Недостатньо коштів для виплати.",
-    "NF_BILLING_DISABLED": "Оплату вимкнено в тестовому режимі — зараз усе безкоштовно."
+    "NF_BILLING_DISABLED": "Оплату вимкнено в тестовому режимі — зараз усе безкоштовно.",
+    "NF_SHOP_PRO_ONLY": "Магазин доступний професійним акаунтам (з бізнесом).",
+    "NF_SHOP_SUPPLIER_LIMIT": "Досягнуто ліміту магазинів на один акаунт.",
+    "NF_SHOP_INCOMPLETE": "Не заповнено обовʼязкові дані.",
+    "NF_SHOP_SUPPLIER_NOT_APPROVED": "Спочатку магазин має бути схвалено."
   },
   "home": {
     "goodMorning": "Доброго ранку, {{name}}",

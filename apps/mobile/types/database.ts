@@ -2835,6 +2835,666 @@ export type Database = {
           { foreignKeyName: 'services_business_id_fkey'; columns: ['business_id']; isOneToOne: false; referencedRelation: 'businesses'; referencedColumns: ['id'] },
         ];
       };
+      shop_categories: {
+        Row: {
+          id: string;
+          parent_id: string | null;
+          slug: string;
+          names: Json;
+          image_path: string | null;
+          required_documents: Database['public']['Enums']['shop_document_kind'][];
+          is_featured: boolean;
+          is_active: boolean;
+          sort_order: number;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          parent_id?: string | null;
+          slug: string;
+          names: Json;
+          image_path?: string | null;
+          required_documents?: Database['public']['Enums']['shop_document_kind'][];
+          is_featured?: boolean;
+          is_active?: boolean;
+          sort_order?: number;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          parent_id?: string | null;
+          slug?: string;
+          names?: Json;
+          image_path?: string | null;
+          required_documents?: Database['public']['Enums']['shop_document_kind'][];
+          is_featured?: boolean;
+          is_active?: boolean;
+          sort_order?: number;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          { foreignKeyName: 'shop_categories_parent_id_fkey'; columns: ['parent_id']; isOneToOne: false; referencedRelation: 'shop_categories'; referencedColumns: ['id'] },
+        ];
+      };
+      shop_commission_rules: {
+        Row: {
+          id: string;
+          scope: string;
+          scope_id: string | null;
+          commission_bps: number;
+          valid_from: string;
+          valid_to: string | null;
+          note: string | null;
+          created_by: string | null;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          scope: string;
+          scope_id?: string | null;
+          commission_bps: number;
+          valid_from?: string;
+          valid_to?: string | null;
+          note?: string | null;
+          created_by?: string | null;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          scope?: string;
+          scope_id?: string | null;
+          commission_bps?: number;
+          valid_from?: string;
+          valid_to?: string | null;
+          note?: string | null;
+          created_by?: string | null;
+          created_at?: string;
+        };
+        Relationships: [];
+      };
+      shop_favorites: {
+        Row: {
+          user_id: string;
+          product_id: string;
+          notify_price_drop: boolean;
+          created_at: string;
+        };
+        Insert: {
+          user_id: string;
+          product_id: string;
+          notify_price_drop?: boolean;
+          created_at?: string;
+        };
+        Update: {
+          user_id?: string;
+          product_id?: string;
+          notify_price_drop?: boolean;
+          created_at?: string;
+        };
+        Relationships: [
+          { foreignKeyName: 'shop_favorites_product_id_fkey'; columns: ['product_id']; isOneToOne: false; referencedRelation: 'shop_products'; referencedColumns: ['id'] },
+        ];
+      };
+      shop_moderation_log: {
+        Row: {
+          id: string;
+          entity: string;
+          entity_id: string;
+          supplier_id: string | null;
+          action: string;
+          reason: string | null;
+          actor_id: string | null;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          entity: string;
+          entity_id: string;
+          supplier_id?: string | null;
+          action: string;
+          reason?: string | null;
+          actor_id?: string | null;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          entity?: string;
+          entity_id?: string;
+          supplier_id?: string | null;
+          action?: string;
+          reason?: string | null;
+          actor_id?: string | null;
+          created_at?: string;
+        };
+        Relationships: [
+          { foreignKeyName: 'shop_moderation_log_supplier_id_fkey'; columns: ['supplier_id']; isOneToOne: false; referencedRelation: 'shop_suppliers'; referencedColumns: ['id'] },
+        ];
+      };
+      shop_price_history: {
+        Row: {
+          id: string;
+          variant_id: string;
+          price_minor: number;
+          compare_at_price_minor: number | null;
+          currency: string;
+          changed_by: string | null;
+          changed_at: string;
+        };
+        Insert: {
+          id?: string;
+          variant_id: string;
+          price_minor: number;
+          compare_at_price_minor?: number | null;
+          currency: string;
+          changed_by?: string | null;
+          changed_at?: string;
+        };
+        Update: {
+          id?: string;
+          variant_id?: string;
+          price_minor?: number;
+          compare_at_price_minor?: number | null;
+          currency?: string;
+          changed_by?: string | null;
+          changed_at?: string;
+        };
+        Relationships: [
+          { foreignKeyName: 'shop_price_history_variant_id_fkey'; columns: ['variant_id']; isOneToOne: false; referencedRelation: 'shop_product_variants'; referencedColumns: ['id'] },
+        ];
+      };
+      shop_product_documents: {
+        Row: {
+          id: string;
+          product_id: string;
+          kind: Database['public']['Enums']['shop_document_kind'];
+          storage_path: string;
+          file_name: string | null;
+          language: Database['public']['Enums']['app_locale'] | null;
+          is_public: boolean;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          product_id: string;
+          kind: Database['public']['Enums']['shop_document_kind'];
+          storage_path: string;
+          file_name?: string | null;
+          language?: Database['public']['Enums']['app_locale'] | null;
+          is_public?: boolean;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          product_id?: string;
+          kind?: Database['public']['Enums']['shop_document_kind'];
+          storage_path?: string;
+          file_name?: string | null;
+          language?: Database['public']['Enums']['app_locale'] | null;
+          is_public?: boolean;
+          created_at?: string;
+        };
+        Relationships: [
+          { foreignKeyName: 'shop_product_documents_product_id_fkey'; columns: ['product_id']; isOneToOne: false; referencedRelation: 'shop_products'; referencedColumns: ['id'] },
+        ];
+      };
+      shop_product_images: {
+        Row: {
+          id: string;
+          product_id: string;
+          variant_id: string | null;
+          storage_path: string;
+          alt: string | null;
+          sort_order: number;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          product_id: string;
+          variant_id?: string | null;
+          storage_path: string;
+          alt?: string | null;
+          sort_order?: number;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          product_id?: string;
+          variant_id?: string | null;
+          storage_path?: string;
+          alt?: string | null;
+          sort_order?: number;
+          created_at?: string;
+        };
+        Relationships: [
+          { foreignKeyName: 'shop_product_images_product_id_fkey'; columns: ['product_id']; isOneToOne: false; referencedRelation: 'shop_products'; referencedColumns: ['id'] },
+          { foreignKeyName: 'shop_product_images_variant_id_fkey'; columns: ['variant_id']; isOneToOne: false; referencedRelation: 'shop_product_variants'; referencedColumns: ['id'] },
+        ];
+      };
+      shop_product_variants: {
+        Row: {
+          id: string;
+          product_id: string;
+          supplier_id: string;
+          sku: string;
+          name: string | null;
+          options: Json;
+          price_minor: number;
+          compare_at_price_minor: number | null;
+          currency: string;
+          stock: number;
+          reserved: number;
+          low_stock_threshold: number;
+          weight_grams: number | null;
+          is_active: boolean;
+          sort_order: number;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          product_id: string;
+          supplier_id: string;
+          sku: string;
+          name?: string | null;
+          options?: Json;
+          price_minor: number;
+          compare_at_price_minor?: number | null;
+          currency?: string;
+          stock?: number;
+          reserved?: number;
+          low_stock_threshold?: number;
+          weight_grams?: number | null;
+          is_active?: boolean;
+          sort_order?: number;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          product_id?: string;
+          supplier_id?: string;
+          sku?: string;
+          name?: string | null;
+          options?: Json;
+          price_minor?: number;
+          compare_at_price_minor?: number | null;
+          currency?: string;
+          stock?: number;
+          reserved?: number;
+          low_stock_threshold?: number;
+          weight_grams?: number | null;
+          is_active?: boolean;
+          sort_order?: number;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          { foreignKeyName: 'shop_product_variants_product_id_fkey'; columns: ['product_id']; isOneToOne: false; referencedRelation: 'shop_products'; referencedColumns: ['id'] },
+          { foreignKeyName: 'shop_product_variants_supplier_id_fkey'; columns: ['supplier_id']; isOneToOne: false; referencedRelation: 'shop_suppliers'; referencedColumns: ['id'] },
+        ];
+      };
+      shop_products: {
+        Row: {
+          id: string;
+          supplier_id: string;
+          category_id: string | null;
+          status: Database['public']['Enums']['shop_product_status'];
+          brand: string | null;
+          title: string;
+          description: string | null;
+          usage_instructions: string | null;
+          composition: string | null;
+          safety_info: string | null;
+          attributes: Json;
+          video_path: string | null;
+          return_policy: string | null;
+          currency: string;
+          min_price_minor: number | null;
+          in_stock: boolean;
+          rating_avg: number | null;
+          rating_count: number;
+          sales_count: number;
+          featured_until: string | null;
+          rejection_reason: string | null;
+          submitted_at: string | null;
+          published_at: string | null;
+          created_at: string;
+          updated_at: string;
+          search: unknown | null;
+        };
+        Insert: {
+          id?: string;
+          supplier_id: string;
+          category_id?: string | null;
+          status?: Database['public']['Enums']['shop_product_status'];
+          brand?: string | null;
+          title: string;
+          description?: string | null;
+          usage_instructions?: string | null;
+          composition?: string | null;
+          safety_info?: string | null;
+          attributes?: Json;
+          video_path?: string | null;
+          return_policy?: string | null;
+          currency?: string;
+          min_price_minor?: number | null;
+          in_stock?: boolean;
+          rating_avg?: number | null;
+          rating_count?: number;
+          sales_count?: number;
+          featured_until?: string | null;
+          rejection_reason?: string | null;
+          submitted_at?: string | null;
+          published_at?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          supplier_id?: string;
+          category_id?: string | null;
+          status?: Database['public']['Enums']['shop_product_status'];
+          brand?: string | null;
+          title?: string;
+          description?: string | null;
+          usage_instructions?: string | null;
+          composition?: string | null;
+          safety_info?: string | null;
+          attributes?: Json;
+          video_path?: string | null;
+          return_policy?: string | null;
+          currency?: string;
+          min_price_minor?: number | null;
+          in_stock?: boolean;
+          rating_avg?: number | null;
+          rating_count?: number;
+          sales_count?: number;
+          featured_until?: string | null;
+          rejection_reason?: string | null;
+          submitted_at?: string | null;
+          published_at?: string | null;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          { foreignKeyName: 'shop_products_category_id_fkey'; columns: ['category_id']; isOneToOne: false; referencedRelation: 'shop_categories'; referencedColumns: ['id'] },
+          { foreignKeyName: 'shop_products_supplier_id_fkey'; columns: ['supplier_id']; isOneToOne: false; referencedRelation: 'shop_suppliers'; referencedColumns: ['id'] },
+        ];
+      };
+      shop_shipping_options: {
+        Row: {
+          id: string;
+          supplier_id: string;
+          name: string;
+          carrier: string | null;
+          price_minor: number;
+          currency: string;
+          free_from_minor: number | null;
+          min_days: number;
+          max_days: number;
+          countries: string[];
+          is_active: boolean;
+          sort_order: number;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          supplier_id: string;
+          name: string;
+          carrier?: string | null;
+          price_minor: number;
+          currency?: string;
+          free_from_minor?: number | null;
+          min_days?: number;
+          max_days?: number;
+          countries?: string[];
+          is_active?: boolean;
+          sort_order?: number;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          supplier_id?: string;
+          name?: string;
+          carrier?: string | null;
+          price_minor?: number;
+          currency?: string;
+          free_from_minor?: number | null;
+          min_days?: number;
+          max_days?: number;
+          countries?: string[];
+          is_active?: boolean;
+          sort_order?: number;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [
+          { foreignKeyName: 'shop_shipping_options_supplier_id_fkey'; columns: ['supplier_id']; isOneToOne: false; referencedRelation: 'shop_suppliers'; referencedColumns: ['id'] },
+        ];
+      };
+      shop_stock_alerts: {
+        Row: {
+          user_id: string;
+          variant_id: string;
+          created_at: string;
+          notified_at: string | null;
+        };
+        Insert: {
+          user_id: string;
+          variant_id: string;
+          created_at?: string;
+          notified_at?: string | null;
+        };
+        Update: {
+          user_id?: string;
+          variant_id?: string;
+          created_at?: string;
+          notified_at?: string | null;
+        };
+        Relationships: [
+          { foreignKeyName: 'shop_stock_alerts_variant_id_fkey'; columns: ['variant_id']; isOneToOne: false; referencedRelation: 'shop_product_variants'; referencedColumns: ['id'] },
+        ];
+      };
+      shop_supplier_documents: {
+        Row: {
+          id: string;
+          supplier_id: string;
+          kind: Database['public']['Enums']['shop_document_kind'];
+          storage_path: string;
+          file_name: string | null;
+          status: Database['public']['Enums']['shop_document_status'];
+          review_note: string | null;
+          reviewed_by: string | null;
+          reviewed_at: string | null;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          supplier_id: string;
+          kind: Database['public']['Enums']['shop_document_kind'];
+          storage_path: string;
+          file_name?: string | null;
+          status?: Database['public']['Enums']['shop_document_status'];
+          review_note?: string | null;
+          reviewed_by?: string | null;
+          reviewed_at?: string | null;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          supplier_id?: string;
+          kind?: Database['public']['Enums']['shop_document_kind'];
+          storage_path?: string;
+          file_name?: string | null;
+          status?: Database['public']['Enums']['shop_document_status'];
+          review_note?: string | null;
+          reviewed_by?: string | null;
+          reviewed_at?: string | null;
+          created_at?: string;
+        };
+        Relationships: [
+          { foreignKeyName: 'shop_supplier_documents_supplier_id_fkey'; columns: ['supplier_id']; isOneToOne: false; referencedRelation: 'shop_suppliers'; referencedColumns: ['id'] },
+        ];
+      };
+      shop_supplier_members: {
+        Row: {
+          id: string;
+          supplier_id: string;
+          user_id: string;
+          role: Database['public']['Enums']['shop_supplier_role'];
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          supplier_id: string;
+          user_id: string;
+          role: Database['public']['Enums']['shop_supplier_role'];
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          supplier_id?: string;
+          user_id?: string;
+          role?: Database['public']['Enums']['shop_supplier_role'];
+          created_at?: string;
+        };
+        Relationships: [
+          { foreignKeyName: 'shop_supplier_members_supplier_id_fkey'; columns: ['supplier_id']; isOneToOne: false; referencedRelation: 'shop_suppliers'; referencedColumns: ['id'] },
+        ];
+      };
+      shop_supplier_private: {
+        Row: {
+          supplier_id: string;
+          legal_name: string | null;
+          legal_form: string | null;
+          country: string;
+          tax_id: string | null;
+          vat_id: string | null;
+          registry_id: string | null;
+          registered_address: Json | null;
+          contact_person: string | null;
+          payout_provider: string | null;
+          payout_account_id: string | null;
+          updated_at: string;
+        };
+        Insert: {
+          supplier_id: string;
+          legal_name?: string | null;
+          legal_form?: string | null;
+          country?: string;
+          tax_id?: string | null;
+          vat_id?: string | null;
+          registry_id?: string | null;
+          registered_address?: Json | null;
+          contact_person?: string | null;
+          payout_provider?: string | null;
+          payout_account_id?: string | null;
+          updated_at?: string;
+        };
+        Update: {
+          supplier_id?: string;
+          legal_name?: string | null;
+          legal_form?: string | null;
+          country?: string;
+          tax_id?: string | null;
+          vat_id?: string | null;
+          registry_id?: string | null;
+          registered_address?: Json | null;
+          contact_person?: string | null;
+          payout_provider?: string | null;
+          payout_account_id?: string | null;
+          updated_at?: string;
+        };
+        Relationships: [
+          { foreignKeyName: 'shop_supplier_private_supplier_id_fkey'; columns: ['supplier_id']; isOneToOne: true; referencedRelation: 'shop_suppliers'; referencedColumns: ['id'] },
+        ];
+      };
+      shop_suppliers: {
+        Row: {
+          id: string;
+          owner_id: string;
+          status: Database['public']['Enums']['shop_supplier_status'];
+          display_name: string;
+          slug: string;
+          description: string | null;
+          logo_path: string | null;
+          email: string | null;
+          phone: string | null;
+          website: string | null;
+          ships_from_country: string;
+          ship_to_countries: string[];
+          handling_days: number;
+          return_policy: string | null;
+          return_address: Json | null;
+          show_stock: boolean;
+          terms_version: string | null;
+          terms_accepted_at: string | null;
+          verified_at: string | null;
+          rejection_reason: string | null;
+          rating_avg: number | null;
+          rating_count: number;
+          created_at: string;
+          updated_at: string;
+        };
+        Insert: {
+          id?: string;
+          owner_id: string;
+          status?: Database['public']['Enums']['shop_supplier_status'];
+          display_name: string;
+          slug: string;
+          description?: string | null;
+          logo_path?: string | null;
+          email?: string | null;
+          phone?: string | null;
+          website?: string | null;
+          ships_from_country?: string;
+          ship_to_countries?: string[];
+          handling_days?: number;
+          return_policy?: string | null;
+          return_address?: Json | null;
+          show_stock?: boolean;
+          terms_version?: string | null;
+          terms_accepted_at?: string | null;
+          verified_at?: string | null;
+          rejection_reason?: string | null;
+          rating_avg?: number | null;
+          rating_count?: number;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Update: {
+          id?: string;
+          owner_id?: string;
+          status?: Database['public']['Enums']['shop_supplier_status'];
+          display_name?: string;
+          slug?: string;
+          description?: string | null;
+          logo_path?: string | null;
+          email?: string | null;
+          phone?: string | null;
+          website?: string | null;
+          ships_from_country?: string;
+          ship_to_countries?: string[];
+          handling_days?: number;
+          return_policy?: string | null;
+          return_address?: Json | null;
+          show_stock?: boolean;
+          terms_version?: string | null;
+          terms_accepted_at?: string | null;
+          verified_at?: string | null;
+          rejection_reason?: string | null;
+          rating_avg?: number | null;
+          rating_count?: number;
+          created_at?: string;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
       subscription_events: {
         Row: {
           id: string;
@@ -3412,6 +4072,78 @@ export type Database = {
         Args: { p_staff_member_id: string; p_hours: Json };
         Returns: Database['public']['Tables']['working_hours']['Row'][];
       };
+      shop_add_member: {
+        Args: { p_supplier_id: string; p_email: string; p_role: Database['public']['Enums']['shop_supplier_role'] };
+        Returns: Database['public']['Tables']['shop_supplier_members']['Row'];
+      };
+      shop_admin_queue: {
+        Args: Record<PropertyKey, never>;
+        Returns: Json;
+      };
+      shop_get_product: {
+        Args: { p_product_id: string };
+        Returns: Json;
+      };
+      shop_get_supplier: {
+        Args: { p_supplier_id: string };
+        Returns: Json;
+      };
+      shop_home: {
+        Args: Record<PropertyKey, never>;
+        Returns: Json;
+      };
+      shop_moderate_product: {
+        Args: { p_product_id: string; p_action: string; p_reason?: string };
+        Returns: Database['public']['Tables']['shop_products']['Row'];
+      };
+      shop_my_favorites: {
+        Args: Record<PropertyKey, never>;
+        Returns: Json;
+      };
+      shop_my_suppliers: {
+        Args: Record<PropertyKey, never>;
+        Returns: Json;
+      };
+      shop_register_supplier: {
+        Args: { p_display_name: string; p_legal_name: string; p_tax_id: string; p_country?: string };
+        Returns: Database['public']['Tables']['shop_suppliers']['Row'];
+      };
+      shop_remove_member: {
+        Args: { p_member_id: string };
+        Returns: undefined;
+      };
+      shop_review_document: {
+        Args: { p_document_id: string; p_status: Database['public']['Enums']['shop_document_status']; p_note?: string };
+        Returns: Database['public']['Tables']['shop_supplier_documents']['Row'];
+      };
+      shop_review_supplier: {
+        Args: { p_supplier_id: string; p_action: string; p_reason?: string };
+        Returns: Database['public']['Tables']['shop_suppliers']['Row'];
+      };
+      shop_search: {
+        Args: { p_query?: string; p_category_id?: string; p_brands?: string[]; p_price_min?: number; p_price_max?: number; p_min_rating?: number; p_in_stock?: boolean; p_supplier_id?: string; p_ship_from?: string; p_max_days?: number; p_attributes?: Json; p_sort?: string; p_limit?: number; p_offset?: number };
+        Returns: Json;
+      };
+      shop_set_product_archived: {
+        Args: { p_product_id: string; p_archived: boolean };
+        Returns: Database['public']['Tables']['shop_products']['Row'];
+      };
+      shop_submit_product: {
+        Args: { p_product_id: string };
+        Returns: Database['public']['Tables']['shop_products']['Row'];
+      };
+      shop_submit_supplier: {
+        Args: { p_supplier_id: string; p_terms_version: string };
+        Returns: Database['public']['Tables']['shop_suppliers']['Row'];
+      };
+      shop_supplier_overview: {
+        Args: { p_supplier_id: string };
+        Returns: Json;
+      };
+      shop_supplier_products: {
+        Args: { p_supplier_id: string; p_status?: Database['public']['Enums']['shop_product_status']; p_query?: string; p_limit?: number; p_offset?: number };
+        Returns: Json;
+      };
       update_appointment: {
         Args: { p_appointment_id: string; p_starts_at?: string; p_staff_member_id?: string; p_service_ids?: string[]; p_duration_minutes?: number; p_price_minor?: number; p_note?: string; p_allow_overlap?: boolean };
         Returns: Database['public']['Tables']['appointments']['Row'];
@@ -3449,13 +4181,18 @@ export type Database = {
       loyalty_reward_kind: 'percent_discount' | 'fixed_discount' | 'points' | 'gift';
       loyalty_tx_kind: 'accrual' | 'redemption' | 'adjustment' | 'referral_bonus' | 'birthday_bonus' | 'campaign_bonus' | 'expiry' | 'reversal';
       message_kind: 'reminder_day_before' | 'reminder_extra' | 'booking_created' | 'booking_confirmed_by_master' | 'appointment_rescheduled' | 'appointment_cancelled' | 'reschedule_offer' | 'waitlist_offer' | 'win_back' | 'birthday' | 'campaign' | 'review_request';
-      notification_category: 'new_booking' | 'confirmation' | 'reschedule' | 'cancellation' | 'reminder' | 'new_client' | 'delivery' | 'marketing' | 'finance' | 'subscription' | 'summary' | 'system';
+      notification_category: 'new_booking' | 'confirmation' | 'reschedule' | 'cancellation' | 'reminder' | 'new_client' | 'delivery' | 'marketing' | 'finance' | 'subscription' | 'summary' | 'system' | 'shop';
       notification_channel: 'push' | 'telegram' | 'sms' | 'in_app' | 'email';
       ocr_status: 'pending' | 'processing' | 'done' | 'failed' | 'not_configured';
       payment_method: 'cash' | 'card' | 'transfer' | 'online' | 'other';
       payment_status: 'unpaid' | 'partially_paid' | 'paid' | 'refunded';
       recurrence_frequency: 'weekly' | 'monthly' | 'yearly';
       referral_status: 'pending' | 'qualified' | 'rewarded' | 'rejected';
+      shop_document_kind: 'registration' | 'vat' | 'sds' | 'technical' | 'cpnp' | 'safety' | 'other';
+      shop_document_status: 'pending' | 'accepted' | 'rejected';
+      shop_product_status: 'draft' | 'pending_review' | 'approved' | 'rejected' | 'blocked' | 'archived';
+      shop_supplier_role: 'owner' | 'manager' | 'catalog' | 'orders' | 'finance';
+      shop_supplier_status: 'draft' | 'pending_review' | 'approved' | 'rejected' | 'suspended';
       subscription_status: 'trialing' | 'active' | 'grace_period' | 'billing_retry' | 'cancelled' | 'expired' | 'paused';
       subscription_store: 'none' | 'app_store' | 'play_store' | 'stripe' | 'promotional';
       user_role_kind: 'master' | 'client';

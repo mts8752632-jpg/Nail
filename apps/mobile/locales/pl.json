@@ -156,7 +156,11 @@
     "NF_ACADEMY_PAYOUT_NOT_VERIFIED": "Najpierw przejdź weryfikację wypłat.",
     "NF_ACADEMY_PAYOUT_TOO_SMALL": "Kwota jest niższa niż minimalna wypłata.",
     "NF_ACADEMY_INSUFFICIENT_BALANCE": "Za mało środków na wypłatę.",
-    "NF_BILLING_DISABLED": "Płatności są wyłączone w trybie testowym — na razie wszystko jest bezpłatne."
+    "NF_BILLING_DISABLED": "Płatności są wyłączone w trybie testowym — na razie wszystko jest bezpłatne.",
+    "NF_SHOP_PRO_ONLY": "Sklep jest dostępny dla kont profesjonalnych (z firmą).",
+    "NF_SHOP_SUPPLIER_LIMIT": "Osiągnięto limit sklepów dla jednego konta.",
+    "NF_SHOP_INCOMPLETE": "Brakuje wymaganych informacji.",
+    "NF_SHOP_SUPPLIER_NOT_APPROVED": "Sklep musi najpierw zostać zatwierdzony."
   },
   "home": {
     "goodMorning": "Dzień dobry, {{name}}",

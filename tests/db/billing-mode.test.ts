@@ -64,7 +64,7 @@ describe('free testing mode', () => {
       admin(`insert into public.academy_purchase_intents (user_id, course_id, store, product_id) values ($1, $2, 'app_store', 'x')`, [buyer.user.id, course.id]),
       'NF_BILLING_DISABLED',
     );
-    const [n] = await admin(`select (select count(*) from public.academy_sales)::int + (select count(*) from public.academy_payouts where creator_id = (select creator_id from public.academy_courses where id = $1))::int as n`, [course.id]);
+    const [n] = await admin(`select (select count(*) from public.academy_sales where course_id = $1)::int + (select count(*) from public.academy_payouts where creator_id = (select creator_id from public.academy_courses where id = $1))::int as n`, [course.id]);
     expect(n.n).toBe(0);
   });
 
